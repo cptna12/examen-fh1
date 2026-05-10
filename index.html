@@ -1,0 +1,3046 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Practica de examen</title>
+    <meta name="theme-color" content="#276c72" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Examen FH" />
+    <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --surface-2: #f0f4f3;
+  --ink: #1c2024;
+  --muted: #646f78;
+  --line: #d9dedc;
+  --accent: #276c72;
+  --accent-2: #8c4f2b;
+  --good: #1f7a4d;
+  --bad: #b93d3d;
+  --warn: #9b6a1c;
+  --shadow: 0 16px 42px rgba(32, 39, 43, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 7px;
+  padding: 0 16px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:hover {
+  filter: brightness(0.96);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.secondary {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.danger {
+  color: var(--bad);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px clamp(18px, 4vw, 44px);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.app-header h1,
+.question-toolbar h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.app-header h1 {
+  font-size: clamp(24px, 3vw, 38px);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent-2);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.scorebar {
+  display: grid;
+  gap: 3px;
+  min-width: 140px;
+  text-align: right;
+}
+
+#scoreText {
+  font-size: 24px;
+  font-weight: 850;
+}
+
+#scoreMeta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(230px, 280px) minmax(0, 1fr) minmax(280px, 390px);
+  gap: 18px;
+  padding: 18px;
+}
+
+.sidebar,
+.question-panel,
+.source-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.sidebar {
+  align-self: start;
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  position: sticky;
+  top: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 10px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.segmented button {
+  min-height: 38px;
+  border-radius: 0;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 0 8px;
+  font-size: 13px;
+}
+
+.segmented button:last-child {
+  border-right: 0;
+}
+
+.segmented button.active {
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+}
+
+.nav-grid button {
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.nav-grid button.current {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.nav-grid button.correct {
+  background: #e7f4ed;
+  border-color: #b8dec9;
+}
+
+.nav-grid button.wrong {
+  background: #f8e8e8;
+  border-color: #e6b8b8;
+}
+
+.nav-grid button.reserve {
+  color: var(--warn);
+}
+
+.sidebar-actions,
+.question-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.sidebar-actions button,
+.question-actions button {
+  flex: 1;
+}
+
+.question-area {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.question-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: start;
+  padding: 4px 2px;
+}
+
+.question-toolbar h2 {
+  font-size: clamp(20px, 2.2vw, 28px);
+}
+
+.question-panel {
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.stem {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.45;
+  font-weight: 760;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 58px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.option .letter {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--accent);
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.option.correct-answer {
+  border-color: var(--good);
+  background: #e9f6ef;
+}
+
+.option.wrong-answer {
+  border-color: var(--bad);
+  background: #faeaea;
+}
+
+.feedback {
+  border-left: 4px solid var(--accent);
+  padding: 12px 14px;
+  background: var(--surface-2);
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.feedback.good {
+  border-left-color: var(--good);
+}
+
+.feedback.bad {
+  border-left-color: var(--bad);
+}
+
+.source-panel {
+  align-self: start;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  position: sticky;
+  top: 18px;
+}
+
+.source-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.icon-button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.source-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.source-panel.closed {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .app-shell {
+    grid-template-columns: minmax(210px, 260px) minmax(0, 1fr);
+  }
+
+  .source-panel {
+    grid-column: 1 / -1;
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-header,
+  .question-toolbar {
+    display: grid;
+    text-align: left;
+  }
+
+  .scorebar {
+    text-align: left;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .sidebar {
+    position: static;
+  }
+}
+
+
+/* iPhone/offline compact build */
+#sourceToggle,
+.source-panel {
+  display: none !important;
+}
+
+.app-shell {
+  grid-template-columns: minmax(230px, 280px) minmax(0, 1fr) !important;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">FEA Farmacia Hospitalaria</p>
+        <h1>Practica de examen</h1>
+      </div>
+      <div class="scorebar" aria-live="polite">
+        <span id="scoreText">0 / 0</span>
+        <span id="scoreMeta">sin responder</span>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Navegacion del examen">
+        <label class="field">
+          <span>Modo</span>
+          <select id="modeSelect">
+            <option value="theme">Preguntas por bloque</option>
+            <option value="exam100">Examen aleatorio de 100</option>
+            <option value="allRandom">Todas aleatorias</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Tema</span>
+          <select id="themeSelect"></select>
+        </label>
+
+        <div class="segmented" role="group" aria-label="Filtro de preguntas">
+          <button class="active" data-filter="all" type="button">Todas</button>
+          <button data-filter="main" type="button">1-20</button>
+          <button data-filter="reserve" type="button">Reserva</button>
+        </div>
+
+        <div class="nav-grid" id="questionNav"></div>
+
+        <div class="sidebar-actions">
+          <button id="shuffleBtn" class="secondary" type="button">Nuevo orden</button>
+          <button id="resetBtn" class="secondary danger" type="button">Reiniciar</button>
+        </div>
+      </aside>
+
+      <section class="question-area" aria-live="polite">
+        <div class="question-toolbar">
+          <div>
+            <p id="themeTitle" class="eyebrow"></p>
+            <h2 id="questionTitle"></h2>
+          </div>
+          <button id="sourceToggle" class="secondary" type="button">Ver pagina</button>
+        </div>
+
+        <article class="question-panel">
+          <p id="questionStem" class="stem"></p>
+          <div id="options" class="options"></div>
+          <div id="feedback" class="feedback" hidden></div>
+        </article>
+
+        <div class="question-actions">
+          <button id="prevBtn" class="secondary" type="button">Anterior</button>
+          <button id="nextBtn" type="button">Siguiente</button>
+        </div>
+      </section>
+
+      <aside id="sourcePanel" class="source-panel closed" aria-label="Pagina original del cuadernillo">
+        <div class="source-header">
+          <span>Original OCR</span>
+          <button id="closeSourceBtn" class="icon-button" type="button" aria-label="Cerrar pagina">x</button>
+        </div>
+        <img id="sourceImage" alt="Pagina original del cuadernillo" />
+      </aside>
+    </main>
+
+    <script>
+window.EXAM_DATA = {
+  "source": {
+    "exam": "Cuadernillo de examen (1).pdf",
+    "answers": "Plantilla correctora del examen.pdf"
+  },
+  "themes": [
+    {
+      "number": 1,
+      "title": "Evaluación, selección, acceso y financiación de medicamentos",
+      "questions": [
+        {
+          "theme": 1,
+          "number": 1,
+          "pageImage": "assets/pages/page-002.png",
+          "stem": "¿Cuál de las respuestas siguientes no es una de las funciones de la Comisión Farmacoterapéutica de las Islas Baleares?",
+          "options": {
+            "a": "Emitir criterios de uso de los medicamentos que requieran un análisis comparado a causa del impacto sanitario, social o económico que suponen.",
+            "b": "Proponer con criterios de eficacia, seguridad y eficiencia la estrategia terapéutica que debe seguirse especialmente en los tratamientos de gran impacto sanitario, social o económico, con el fin de garantizar la equidad para acceder a ellos en el estado español,",
+            "c": "Armonizar los criterios de uso de los medicamentos en los distintos centros y niveles asistenciales del Servicio de Salud.",
+            "d": "Acordar el uso y la adquisición de medicamentos no incluidos en la financiación del Sistema Nacional de Salud o en indicaciones de uso no autorizadas en los términos que la normativa vigente prevé."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 1,
+          "number": 2,
+          "pageImage": "assets/pages/page-002.png",
+          "stem": "Señale la afirmación correcta sobre la adquisición de medicamentos en los centros del Servicio de Salud de las Islas Baleares:",
+          "options": {
+            "a": "Se dispone de un catálogo de medicamentos unificado para todos los centros sanitarios públicos del Servicio de Salud de las Islas Baleares.",
+            "b": "Todos los hospitales públicos del Servicio de Salud de las Islas Baleares disponen de los mismos medicamentos y las guías farmacoterapéuticas son las mismas.",
+            "c": "Cualquier medicamento que obtiene precio y financiación en el Sistema Nacional de Salud entra automáticamente en el catálogo unificado de medicamentos de las Islas Baleares.",
+            "d": "Un centro sanitario puede introducir un nuevo medicamento de manera independiente mediante su comisión farmacoterapéutica local."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 1,
+          "number": 3,
+          "pageImage": "assets/pages/page-003.png",
+          "stem": "La financiación selectiva y no indiscriminada de los medicamentos en eI Sistema Nacional de Salud tiene en cuenta determinados criterios generales objetivos y publicados. Señale la respuesta falsa:",
+          "options": {
+            "a": "Valor terapéutico y social del medicamento y beneficio clínico incremental de este en función de la relación coste-efectividad.",
+            "b": "Grado de innovación del medicamento.",
+            "c": "Existencia de medicamentos u otras alternativas terapéuticas para las mismas indicaciones con independencia de su coste.",
+            "d": "Racionalización del gasto público destinado a prestación farmacéutica e impacto presupuestario en el Sistema Nacional de Salud."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 1,
+          "number": 4,
+          "pageImage": "assets/pages/page-003.png",
+          "stem": "EI beneficio clínico de un medicamento se define como una ventaja clínicamente relevante o contribución importante de un tratamiento al paciente. ¿Cuál de las respuestas siguientes no forma de su definición?",
+          "options": {
+            "a": "Una eficacia superior a la de un medicamento autorizado para la misma indicación por medio de criterios de valoración clínicamente importantes y significativos en ensayos clínicos adecuados y controlados.",
+            "b": "Una seguridad superior basada en datos amplios y sólidos obtenidos en ensayos clínicos adecuados y controlados.",
+            "c": "Un balance general de riesgo-beneficio menos favorable que las alternativas.",
+            "d": "Mejoras en la vía de administración, en el manejo, en el cumplimiento terapéutico y/o la calidad de vida."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 1,
+          "number": 5,
+          "pageImage": "assets/pages/page-003.png",
+          "stem": "¿Qué combinación de medicamento e indicación no está incluida en eI programa de seguimiento de resultados VALTERMED?",
+          "options": {
+            "a": "Dupilumab para tratar la dermatitis atópica grave.",
+            "b": "Atezolizumab en monoterapia para tratar a pacientes con cáncer de mama triple negativo localmente avanzado irresecable o metastásico.",
+            "c": "Inotuzumab ozogamicina para tratar la leucemia linfoblástica aguda.",
+            "d": "Remdesivir para tratar la enfermedad por COVID-19."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 1,
+          "number": 6,
+          "pageImage": "assets/pages/page-004.png",
+          "stem": "Señale la afirmación falsa sobre los inconvenientes de las evaluaciones 1 económicas basadas en ensayos clínicos:",
+          "options": {
+            "a": "EI comparador empleado en los ensayos clínicos no suele ser el mismo comparador que en la práctica clínica habitual.",
+            "b": "EI seguimiento de los pacientes en los ensayos clínicos es incompleto, inadecuado o insuficiente.",
+            "c": "Los resultados obtenidos en los ensayos clínicos son siempre similares a los medidos en la práctica clínica habitual.",
+            "d": "Los ensayos clínicos suelen ofrecer resultados intermedios, no resultados finales."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 1,
+          "number": 7,
+          "pageImage": "assets/pages/page-004.png",
+          "stem": "¿Cuál de las respuestas siguientes es una medida de efectividad empleada habitualmente en los estudios de costo-efectividad?",
+          "options": {
+            "a": "Los años de vida ganados.",
+            "b": "Los años de vida ajustados a calidad.",
+            "c": "EI beneficio monetario de la intervención.",
+            "d": "Solo se miden los recursos empleados por la intervención."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 1,
+          "number": 8,
+          "pageImage": "assets/pages/page-004.png",
+          "stem": "¿Cómo se denomina el estudio que tiene el objetivo de hacer eI análisis farmacoeconómico de un nuevo medicamento comparado con la terapia estándar para tratar esa enfermedad, empleando como resultado el retorno económico obtenido?",
+          "options": {
+            "a": "No existe este tipo de análisis farmacoeconómico.",
+            "b": "Coste-efectividad.",
+            "c": "Coste-utilidad.",
+            "d": "Coste-beneficio."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 1,
+          "number": 9,
+          "pageImage": "assets/pages/page-004.png",
+          "stem": "¿A qué se hace referencia cuando se miden beneficios de la tecnología sanitaria en la práctica clínica en unas condiciones menos rigurosas que las de un ensayo clínico?",
+          "options": {
+            "a": "Eficacia.",
+            "b": "Eficiencia.",
+            "c": "Efectividad.",
+            "d": "Utilidad."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 1,
+          "number": 10,
+          "pageImage": "assets/pages/page-005.png",
+          "stem": "Señale la afirmación correcta sobre los análisis post-hoc, es decir, no 1 previstos inicialmente en el apartado de objetivos de un ensayo clínico:",
+          "options": {
+            "a": "Aportan información adicional sobre el resultado principal.",
+            "b": "Están sometidos a sesgos importantes.",
+            "c": "Puede ocurrir que, al hacer diversos análisis a posteriori, alguno presente diferencias estadísticamente significativas sin que haya plausibilidad.",
+            "d": "Todas las respuestas anteriores son correctas."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 1,
+          "number": 11,
+          "pageImage": "assets/pages/page-005.png",
+          "stem": "Señale la afirmación falsa sobre las medidas empleades para expresar los resultados en los ensayos clínicos:",
+          "options": {
+            "a": "RR, RRR, OR son medidas relativas.",
+            "b": "Hay relación entre las medidas absolutas y las relativas por medio de fórmulas matemáticas simples.",
+            "c": "NNT es el inverso de RAR x 100.",
+            "d": "HR es una medida absoluta time to evento 'tiempo transcurrido hasta la aparición de un suceso'."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 1,
+          "number": 12,
+          "pageImage": "assets/pages/page-005.png",
+          "stem": "Señale la afirmación falsa sobre los análisis de supervivencia:",
+          "options": {
+            "a": "Los pacientes no inician el tratamiento o entran en el estudio al mismo tiempo.",
+            "b": "Se analizan los datos antes de que los pacientes sufran el evento.",
+            "c": "Los tiempos de supervivencia presentan una distribución normal.",
+            "d": "Para analizar los datos de medias suelen hacerse extrapolaciones matemáticas de las curvas."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 1,
+          "number": 13,
+          "pageImage": "assets/pages/page-005.png",
+          "stem": "¿Cómo se puede determinar la heterogeneidad en un metaanálisis en red?",
+          "options": {
+            "a": "Con la prueba t de Student.",
+            "b": "Con tablas ji al cuadrado (12).",
+            "c": "Con la prueba Q de Cochrane.",
+            "d": "Con un análisis de Kaplan-Meier."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 1,
+          "number": 14,
+          "pageImage": "assets/pages/page-006.png",
+          "stem": "Suponga que eI valor de NNT es igual a 3 (del cual no dispone de 1 intervalo de confianza) en el valor de ACR20 en un ensayo clínico sobre la artritis reumatoide con un fármaco biológico en comparación con un placebo. Señale la afirmación correcta:",
+          "options": {
+            "a": "Hay beneficio en el tratamiento y es necesario tratar a tres pacientes para conseguir el beneficio adicional en uno de ellos en la medida ACR20.",
+            "b": "Sugiere beneficio clínico en la medida ACR20, pero no se puede confirmar estadísticamente.",
+            "c": "Para conseguir una respuesta de ACR20 es necesario disponer de al menos tres pacientes; tratados secuencialmente solo se consigue eficacia en uno de ellos.",
+            "d": "Indica que en uno de cada tres pacientes se conseguirá una respuesta ACR60."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 1,
+          "number": 15,
+          "pageImage": "assets/pages/page-006.png",
+          "stem": "¿Qué es necesario para determinar la relevancia en el resultado obtenido en un análisis de subgrupos?",
+          "options": {
+            "a": "Establecer si hay diferencias estadísticamente significativas entre eI resultado de los distintos subgrupos.",
+            "b": "Disponer de una hipótesis plausible para justificar la relación causa- efecto.",
+            "c": "Determinar si hay consistencia con resultados obtenidos en otros estudios similares.",
+            "d": "Todas las respuestas anteriores son correctas."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 1,
+          "number": 16,
+          "pageImage": "assets/pages/page-006.png",
+          "stem": "¿Qué se puede utilizar en relación con la evaluación y eI posicionamiento de medicamentos como alternativas terapéuticas equivalentes a la hora de establecer un delta (máxima diferencia que puede considerarse clínicamente irrelevante)?",
+          "options": {
+            "a": "EI valor delta establecido por la EMA o la FDA.",
+            "b": "EI valor delta utilizado en estudios de equivalencia o de no inferioridad.",
+            "c": "EI valor de referencia utilizado para el cálculo de muestra utilizado en un ensayo clínico con comparador activo.",
+            "d": "Todas las respuestas anteriores son correctas."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 1,
+          "number": 17,
+          "pageImage": "assets/pages/page-007.png",
+          "stem": "¿Qué aspecto no es necesario tener en cuenta para establecer la 1 equivalencia terapéutica entre dos fármacos?",
+          "options": {
+            "a": "Los ensayos clínicos frente a un comparador común.",
+            "b": "Que tengan las mismas indicaciones aprobadas.",
+            "c": "Las diferentes pautas posológicas.",
+            "d": "Que su seguridad sea similar."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 1,
+          "number": 18,
+          "pageImage": "assets/pages/page-007.png",
+          "stem": "Señale la afirmación correcta sobre el análisis de la validez externa de un ensayo clínico:",
+          "options": {
+            "a": "Depende de que el tratamiento comparador sea el estándar adecuado.",
+            "b": "Es indiferente la dosis empleada del comparador, siempre que este sea el adecuado.",
+            "c": "Si la variable principal no tiene relevancia clínica, al menos que sea muy diferente estadísticamente.",
+            "d": "Todas las respuestas anteriores son falsas."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 1,
+          "number": 19,
+          "pageImage": "assets/pages/page-007.png",
+          "stem": "Señale la afirmación falsa sobre un análisis de subgrupos:",
+          "options": {
+            "a": "Una n demasiado reducida en un subgrupo facilita la descompensación de las características basales analizadas.",
+            "b": "Se considera significativa p < 0,05. Pero, como al dividir en subgrupos la potencia estadística baja, se puede considerar indicativa p < 0,1, o incluso p < 0,2 en regresión multivariante, si los autores 10 especifican.",
+            "c": "Es fácil encontrar post-hoc un grupo que presente diferencias; por eso es esencial que el subgrupo estudiado esté preespecificado para su análisis.",
+            "d": "Cuantos más subgrupos se analicen, más baja será la probabilidad de encontrar interacción azarosa o por ramas descompensadas en factores pronósticos."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 1,
+          "number": 20,
+          "pageImage": "assets/pages/page-007.png",
+          "stem": "EI análisis de sensibilidad evalúa los resultados obtenidos en un estudio clínico basándose en los valores que podrían tomar las variables consideradas, siempre dentro de unos rangos razonables. Señale la afirmación correcta:",
+          "options": {
+            "a": "Es una técnica de modelización.",
+            "b": "Es un método para estandarizar la práctica clínica.",
+            "c": "Es un tipo de análisis de subgrupos.",
+            "d": "Es una técnica de evaluación de la incertidumbre. o Preguntas de reserva"
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 1,
+          "number": 21,
+          "pageImage": "assets/pages/page-008.png",
+          "stem": "¿Cuál de las respuestas siguientes es, en general, una de las ventajas de hacer evaluaciones económicas basándose en los resultados de los ensayos clínicos aleatorizados, doble ciego, con seguimiento de pacientes y análisis de resultados apropiados realizados previamente a la comercialización?",
+          "options": {
+            "a": "No tener que hacer extrapolaciones de los datos a largo plazo.",
+            "b": "Alta validez interna en la estimación de la eficacia entre los tratamientos comparados en el ensayo clínico.",
+            "c": "Generalmente el comparador en el ensayo clínico se selecciona con el fin de hacer una evaluación económica en el futuro.",
+            "d": "Alta validez externa."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 1,
+          "number": 22,
+          "pageImage": "assets/pages/page-008.png",
+          "stem": "Señale la combinación incorrecta:",
+          "options": {
+            "a": "BIFIMED / Estado de financiación de medicamentos en el Sistema Nacional de Salud.",
+            "b": "REGEMED / Sistema de registro de datos clínicos de nuevos medicamentos de acuerdo con determinados protocolos farmacoclínicos.",
+            "c": "IPT / Informe de posicionamiento terapéutico.",
+            "d": "NOMENCLATOR / Base de datos exhaustiva, completa y actualizada de todas las especialidades farmacéuticas comercializadas con cobertura de la Seguridad Social en el estado español."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 1,
+          "number": 23,
+          "pageImage": "assets/pages/page-008.png",
+          "stem": "¿Qué asunción hay que cumplir en un metaanálisis en red?",
+          "options": {
+            "a": "Heterogeneidad.",
+            "b": "Coeficiente de correlación de Pearson (r de Pearson).",
+            "c": "Similaridad.",
+            "d": "Inconsistencia."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 1,
+          "number": 24,
+          "pageImage": "assets/pages/page-008.png",
+          "stem": "¿Cuáles de las siguientes bases de datos proporcionan fundamentalmente revisiones sistemáticas?",
+          "options": {
+            "a": "Medline.",
+            "b": "The Cochrane Library.",
+            "c": "The Database of Abstracts of Reviews of Effectiveness (DARE).",
+            "d": "Las respuestas b) y c) son correctas."
+          },
+          "correct": "d"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Atención farmacéutica en enfermedades infecciosas",
+      "questions": [
+        {
+          "theme": 2,
+          "number": 1,
+          "pageImage": "assets/pages/page-009.png",
+          "stem": "Señale la afirmación falsa sobre las perfusiones extendidas de betalactámicos en los pacientes críticos:",
+          "options": {
+            "a": "Pueden ser beneficiosas contra microorganismos con sensibilidad reducida.",
+            "b": "Se sugiere usarlas en pacientes graves.",
+            "c": "Son incompatibles con dosis de carga previa.",
+            "d": "Se sugiere en infecciones debidas a gramnegativos no fermentadores."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 2,
+          "number": 2,
+          "pageImage": "assets/pages/page-009.png",
+          "stem": "Señale la afirmación falsa sobre las reacciones alérgicas a las penicilinas:",
+          "options": {
+            "a": "En general pueden agruparse en dos tipos: reacción alérgica inmediata de tipo 1 (mediada por IgE específicas) y reacción alérgica no inmediata (no mediada por IgE).",
+            "b": "En los casos de pacientes que han sufrido reacciones alérgicas no inmediatas graves se pueden utilizar cefalosporinas de tercera o cuarta generación.",
+            "c": "Entre las penicilinas y las cefalosporinas de primera generación existe reactividad cruzada del 10 % a causa de la similitud de sus cadenas laterales (excluyendo la cefazolina), que alcanza el 30 % si son idénticas, como ocurre con la amoxicilina y el cefadroxilo.",
+            "d": "Entre las penicilinas y los carbapenémicos se ha constatado una reactividad cruzada del 1 %, aproximadamente."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 2,
+          "number": 3,
+          "pageImage": "assets/pages/page-009.png",
+          "stem": "Señale la opción correcta sobre el tratamiento empírico de la bacteriemia relacionada con catéter:",
+          "options": {
+            "a": "Siempre hay que intentar preservar el catéter y cambiarlo únicamente cuando sea imprescindible.",
+            "b": "En caso de aislar estafilococo resistente a la meticilina, el tratamiento de elección es la ampicilina.",
+            "c": "La daptomicina no puede sustituir a la vancomicina en ningún caso.",
+            "d": "En caso de sellado del catéter con antibiótico es necesaria la administración sistémica de antibiótico por otra vía venosa."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 2,
+          "number": 4,
+          "pageImage": "assets/pages/page-010.png",
+          "stem": "¿Cómo se conoce eI registro de uso de antimicrobianos de alto valor 1 estratégico y de aprobación reciente, promovido por la AEMPS en el marco del PRAN?",
+          "options": {
+            "a": "WASPSS.",
+            "b": "REANEST.",
+            "c": "REDUCE.",
+            "d": "RAVARA."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 2,
+          "number": 5,
+          "pageImage": "assets/pages/page-010.png",
+          "stem": "Señale la afirmación correcta sobre la dosificación de antibióticos a los pacientes con fracaso renal agudo:",
+          "options": {
+            "a": "La dosis de carga recomendada en los casos de fallo renal agudo es habitualmente la mitad de la dosis estándar.",
+            "b": "EI ajuste de la dosis al nivel de la función renal debe hacerse tras 24-48 horas de tratamiento y no antes, principalmente en antibióticos con amplio volumen de distribución.",
+            "c": "Para los antibióticos dependientes de la concentración se sugiere reducir el intervalo entre las dosis.",
+            "d": "EI fallo renal agudo solo se asocia a una disminución de la tasa de filtrado glomerular —de modo que no se alteran la secreción ni la reabsorción tubular—, 10 cual no influirá en la dosificación."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 2,
+          "number": 6,
+          "pageImage": "assets/pages/page-010.png",
+          "stem": "Señale la afirmación falsa sobre la terapia secuencial de antibióticos:",
+          "options": {
+            "a": "Para pasar a la terapia oral es necesario garantizar el cumplimiento terapéutico correcto.",
+            "b": "La absorción gastrointestinal tiene que ser adecuada.",
+            "c": "EI paciente ha de estar clínicamente estable.",
+            "d": "La terapia secuencial se puede utilizar en cualquier tipo de infección. i:"
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 2,
+          "number": 7,
+          "pageImage": "assets/pages/page-011.png",
+          "stem": "Señale la afirmación correcta sobre el índice PK/PD en los antibióticos:",
+          "options": {
+            "a": "Los antibióticos dependientes de la concentración no suelen tener efecto postantibiótico.",
+            "b": "Los antibióticos dependientes del tiempo no deben utilizarse nunca en perfusiones continuas.",
+            "c": "La actividad antibacteriana máxima de los antibióticos dependientes del tiempo se consigue manteniendo concentraciones dos veces superiores a la CMI durante todo el intervalo entre dosis.",
+            "d": "En los antibióticos mixtos, dependientes de la concentración y del tiempo, el índice PK/PD es el AUC24h/CMI. En el caso de la vancomicina, este valor debe ser 400 para SAMR."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 2,
+          "number": 8,
+          "pageImage": "assets/pages/page-011.png",
+          "stem": "En el caso clínico de un hombre de 80 kg de peso y 180 cm de talla que ha ingresado en la UCI y a quien se le administrará vancomicina para tratar un shock séptico, ¿qué dosis de carga de vancomicina está recomendada?",
+          "options": {
+            "a": "15 mg/kg (1.200 mg).",
+            "b": "20 mg/kg (1.600 mg).",
+            "c": "25 mg/kg (2.000 mg).",
+            "d": "No se recomienda dosis de carga."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 2,
+          "number": 9,
+          "pageImage": "assets/pages/page-011.png",
+          "stem": "Señale la opción correcta en eI caso de un niño con faringoamigdalitis aguda atendido en el servicio hospitalario de urgencias con sospecha de etiología estreptocócica:",
+          "options": {
+            "a": "Hacer un test diagnóstico de estreptococo directamente e iniciar un tratamiento antibiótico según el resultado.",
+            "b": "Hacer un test de estreptococo solo si la puntuación en los criterios de Centor-Mclssac es superior a 2 puntos y, si el resultado del test es positivo, iniciar un tratamiento antibiótico.",
+            "c": "No se recomienda el test diagnóstico de estreptococo en este caso porque los criterios clínicos llevan a un 90 % de tratamientos adecuados.",
+            "d": "EI tratamiento de elección es amoxicilina/clavulánico en dosis de 40-50 mg/kg/día."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 2,
+          "number": 10,
+          "pageImage": "assets/pages/page-012.png",
+          "stem": "Señale la respuesta falsa respecto a los cambios en la farmacocinética 1 de los antibióticos, basados en las alteraciones fisiológicas en pacientes obesos:",
+          "options": {
+            "a": "Incremento del volumen de distribución, mayor con los fármacos lipofílicos.",
+            "b": "Disminución del aclaramiento por disminución del flujo sanguíneo renal.",
+            "c": "Disminución del aclaramiento en los casos de nefropatías relacionadas con la obesidad.",
+            "d": "Incremento del aclaramiento a causa del tamaño más grande del riñón, en caso de que el antibiótico se elimine por la vía renal."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 2,
+          "number": 11,
+          "pageImage": "assets/pages/page-012.png",
+          "stem": "La definición fenotípica de resistencias en bacterias gramnegativas, conocida como difficult to treat (DTR), implica...",
+          "options": {
+            "a": "...resistencia a todos los betalactámicos y a las fluoroquinolonas.",
+            "b": "...resistencia a carbapenémicos y aminoglucósidos.",
+            "c": "...resistencia a betalactámicos en asociación a inhibidores de betalactamasas.",
+            "d": "...resistencia a cefalosporinas de cuarta generación."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 2,
+          "number": 12,
+          "pageImage": "assets/pages/page-012.png",
+          "stem": "Teniendo en cuenta la optimización PK/PD en el uso de betalactámicos, ¿cuál es el porcentaje mínimo de tiempo que se recomienda que el antimicrobiano esté por encima de la CMI durante un intervalo de dosificación para tener efecto bactericida?",
+          "options": {
+            "a": "Carbapenémicos, por encima del 40 %.",
+            "b": "Cefalosporina, por encima del 90 %.",
+            "c": "Aztreonam, por encima del 40 %.",
+            "d": "Penicilina, por encima del 80 %."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 2,
+          "number": 13,
+          "pageImage": "assets/pages/page-012.png",
+          "stem": "Señale la afirmación falsa respecto a la redefinición por parte de la EUCAST de las categorías de susceptibilidad:",
+          "options": {
+            "a": "La categoría I implica sensibilidad con exposición incrementada.",
+            "b": "Los tratamientos de las infecciones testadas como susceptibilidad I pueden tener repercusión en el consumo de antimicrobianos analizado por medio de DDD.",
+            "c": "Provocan una tendencia a utilizar dosis más altas en ciertas circunstancias.",
+            "d": "La categoría R se modifica y ya no se descarta la sensibilidad en ciertas circunstancias."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 2,
+          "number": 14,
+          "pageImage": "assets/pages/page-013.png",
+          "stem": "En eI caso de un paciente diagnosticado de pielonefritis aguda en eI cual 1 se aísla Klebsiella pneumoniae productora de KPC, ¿cuál de los tratamientos siguientes es el más indicado, teniendo en cuenta que a la vez hay que minimizar el espectro de cobertura?",
+          "options": {
+            "a": "Meropenem-vaborbactam.",
+            "b": "Ceftazidima-avibactam.",
+            "c": "Piperacilina-tazobactam.",
+            "d": "Ceftolozano-tazobactam."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 2,
+          "number": 15,
+          "pageImage": "assets/pages/page-013.png",
+          "stem": "¿Cuál de las respuestas siguientes se considera el nivel básico obligatorio dentro la certificación de los equipos PROA de hospital?",
+          "options": {
+            "a": "Disponibilidad de profesionales con dedicación exclusiva en jornada completa (un equivalente de jornada completa [35 h/semana] cada 250 camas) distribuidos entre distintas especialidades para las actividades PROA.",
+            "b": "EI equipo PROA debe estar formado al menos por expertos clínicos en enfermedades infecciosas, farmacia hospitalaria y microbiología.",
+            "c": "Inclusión de incentivos ligados a los objetivos del PROA para los servicios médicos, críticos y quirúrgicos relacionados con la actividad PROA.",
+            "d": "Se hacen informes acumulados de sensibilidad a los antibióticos trimestralmente por servicio o por unidades, además de informes anuales de la epidemiología molecular del centro."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 2,
+          "number": 16,
+          "pageImage": "assets/pages/page-013.png",
+          "stem": "Señale la afirmación falsa sobre la seguridad de los antimicrobianos:",
+          "options": {
+            "a": "Administrar aciclovir a pacientes que estén recibiendo quimioterapia antineoplásica o preparaciones tópicas de 5-fluorouracilo provoca el aumento de la toxicidad de las 5-fluoropirimidinas, que puede tener un desenlace mortal.",
+            "b": "Los comprimidos y la solución de posaconazol necesitan ajustar la dosis para ser intercambiables entre sí.",
+            "c": "EI linezolid interacciona con inhibidores selectivos de recaptación de la serotonina y puede provocar síndrome serotoninérgico.",
+            "d": "Los carbapenems —meropenem y sobre todo imipenem— son neurotóxicos y pueden producir convulsiones si no se ajustan las dosis en caso de insuficiencia renal o de peso bajo. i:"
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 2,
+          "number": 17,
+          "pageImage": "assets/pages/page-014.png",
+          "stem": "Plantéese eI caso de un paciente de 65 años, institucionalizado y en 1 tratamiento de hemodiálisis, que a causa de una caída sufre un traumatismo craneoencefálico, es trasladado a la UCI y requiere ventilación mecánica. Seis días después presenta fiebre de 39 0C, infiltrados localizados por medio de una radiografía del tórax, 12.000 leucocitos/mm3, una puntuación de loen la escala CPIS y criterios de sepsis grave. Se le hace un lavado broncoalveolar. ¿Qué tratamiento empírico es adecuado en caso de sospecha de neumonía asociada a la ventilación mecánica?",
+          "options": {
+            "a": "Meropenem, ciprofloxacino y linezolid.",
+            "b": "Meropenem, linezolid y fluconazol.",
+            "c": "Ceftazidima.",
+            "d": "Colistina, meropenem y levofloxacino."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 2,
+          "number": 18,
+          "pageImage": "assets/pages/page-014.png",
+          "stem": "En el caso de la pregunta precedente, se aísla enterobacteria productora de metalobetalactamasa de tipo NDM. ¿Con qué antimicrobiano hay que tratarlo?",
+          "options": {
+            "a": "Imipenem-relebactam.",
+            "b": "Ceftazidima-avibactam.",
+            "c": "Meropenem-Vaborbactam.",
+            "d": "Ceftazidima-avibactam y aztreonam."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 2,
+          "number": 19,
+          "pageImage": "assets/pages/page-014.png",
+          "stem": "Plantéese eI caso de un paciente de 75 años con EPOC y diabetes ingresado en la UCI a causa de neumonía de origen comunitario, con tratamiento antibiótico, antihipertensivo, analgésico e inhibidor de la bomba de protones. Inicia un cuadro de diarrea de 10 deposiciones al día y fiebre (39 0C), de modo que se le hace pruebas de GDH y de toxina, cuyos resultados son ambos positivos a Clostridium difficile. ¿Cuál es el tratamiento de elección según la guía de tratamiento de Clostridioides de la European Society of Clinical Microbiology and Infectious Diseases?",
+          "options": {
+            "a": "Fidaxomicina por la vía oral, para minimizar la posibilidad de recurrencia.",
+            "b": "Vancomicina por la vía oral, dado que es el primer episodio del paciente.",
+            "c": "Bezlotoxumab en monoterapia, para neutralizar la toxina producida.",
+            "d": "Tigeciclina por la vía intravenosa y metronidazol también por la vía intravenosa, dada la gravedad del paciente."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 2,
+          "number": 20,
+          "pageImage": "assets/pages/page-015.png",
+          "stem": "¿En cuál de los siguientes tipos de endocarditis está indicado añadir 1 rifampicina al tratamiento antimicrobiano?",
+          "options": {
+            "a": "Endocarditis infecciosa sobre válvula protésica causada por S. aureus.",
+            "b": "Endocarditis infecciosa por Coxiella burnetii.",
+            "c": "Endocarditis infecciosa sobre válvula nativa causada por E. faecalis.",
+            "d": "Endocarditis infecciosa sobre cable de marcapasos causada por Kingella kingae. Preguntas de reserva"
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 2,
+          "number": 21,
+          "pageImage": "assets/pages/page-015.png",
+          "stem": "Señale la afirmación falsa sobre las infecciones por Staphylococcus aureus resistente a la meticilina (MRSA) en la UCI:",
+          "options": {
+            "a": "La vancomicina y la daptomicina son apropiadas para la bacteriemia provocada.",
+            "b": "EI linezolid es una buena alternativa para las infecciones por MRSA en la piel y los tejidos blandos.",
+            "c": "La daptomicina es el antibiótico de elección para tratar la neumonía por MRSA.",
+            "d": "La rifampicina debe utilizarse en combinación con otros antimicrobianos en los casos de infección por MRSA."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 2,
+          "number": 22,
+          "pageImage": "assets/pages/page-015.png",
+          "stem": "¿Cuál de los antimicrobianos siguientes presenta actividad contra bacilos gramnegativos productores de metalobetalactamasas?",
+          "options": {
+            "a": "Ceftazidima-avibactam.",
+            "b": "Cefjderocol.",
+            "c": "Imipenem-relebactam.",
+            "d": "Meropenem- vaborbactam."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 2,
+          "number": 23,
+          "pageImage": "assets/pages/page-015.png",
+          "stem": "¿Para cuál de las infecciones siguientes no está recomendada, de manera general, la prescripción diferida de antibiótico?",
+          "options": {
+            "a": "Mastoiditis.",
+            "b": "Sinusitis aguda.",
+            "c": "Bronquitis.",
+            "d": "Otitis media aguda."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 2,
+          "number": 24,
+          "pageImage": "assets/pages/page-016.png",
+          "stem": "La administración subcutánea de antibióticos puede resultar útil en 1 determinadas circunstancias. Pero ¿cuál de los fármacos siguientes no tiene evidencia razonable para utilizarlo por esta vía?",
+          "options": {
+            "a": "Vancomicina.",
+            "b": "Ceftriaxona.",
+            "c": "Ertapenem.",
+            "d": "Teicoplanina."
+          },
+          "correct": "a"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Atención farmacéutica a los pacientes geriátricos, crónicos y/o",
+      "questions": [
+        {
+          "theme": 3,
+          "number": 1,
+          "pageImage": "assets/pages/page-017.png",
+          "stem": "1 imedicados CASO CLÍNICO 1 Hombre de 80 años con antecedentes de hipertensión arterial, enfermedad pulmonar obstructiva crónica (EPOC), dislipemia, insomnio, glaucoma e hiperuricemia, que acude al servicio hospitalario de urgencias por palpitaciones, dificultad para respirar y aturdimiento. Presenta una frecuencia cardiaca de 130 Ipm y en el electrocardiograma se objetiva fibrilación auricular, de modo que queda ingresado a cargo del servicio de medicina interna. Medicación habitual: 40 mg de pantoprazol antes del desayuno. 0,266 mg de calcifediol cada 7 días. 10 mg de enalapril cada 24 horas. 10 mg de atorvastatina en la cena. 100 mg de alopurinol en el desayuno. 2 mg de lormetazepam por la noche. 100 mg de trazodona cada 24 horas. 18 pg de tiotropio cada 24 horas. 20 gg de ipratropio (2 puffs) cada 8 horas si 10 precisa. 1 gota de travoprost (colirio) en ambos ojos cada 24 horas. 1 gota de levocabastina (colirio) en ambos ojos cada 12 horas si 10 precisa. En el último año también ha presentado una exacerbación de la EPOC, que requirió ingreso hospitalario. Se trata de un paciente con EPOC grave (clasificación GOLD III), escala mMRC = 1 y < 300 eosinófilos/mm3. En la historia clínica se dispone de dos determinaciones, de 97 y 123 eosinófilos/mm3 Una vez en la planta de hospitalización, el paciente comenta que desde hace unos meses le cuesta más acompañar a su mujer a comprar o a pasear y que «a veces siento que me falta el aire». 1 Siguiendo las recomendaciones actuales de la Sociedad Europea de Cardiología (guía ESC 2020 sobre fibrilación auricular), ¿se debe iniciar un tratamiento anticoagulante?",
+          "options": {
+            "a": "Sí, porque la puntuación en la escala CHA2DS2-VASCs es de 3.",
+            "b": "Sí, porque la puntuación en la escala CHA2DS2-VASCs es de 2.",
+            "c": "La puntuación en la escala CHA2DS2-VASCs es de 1, de modo que se podrá tomar en consideración iniciar un tratamiento anticoagulante según las preferencias del paciente y la individualización del potencial beneficio clínico.",
+            "d": "No, porque la puntuación en la escala CHA2DS2-VASCs es de 0."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 3,
+          "number": 2,
+          "pageImage": "assets/pages/page-018.png",
+          "stem": "EI paciente presenta buena evolución en la planta de hospitalización y se mantiene asintomático. Siguiendo las recomendaciones actuales para el control de los síntomas (guía ESC 2020 sobre fibrilación auricular), ¿qué objetivo inicial de frecuencia cardiaca se puede plantear en este caso?",
+          "options": {
+            "a": "< 70 Ipm.",
+            "b": "< 110 Ipm.",
+            "c": "< 120 Ipm.",
+            "d": "< 130 Ipm."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 3,
+          "number": 3,
+          "pageImage": "assets/pages/page-018.png",
+          "stem": "Siguiendo las recomendaciones actuales (guía ESC 2020 sobre fibrilación auricular), ¿cuál de los fármacos siguientes es eI más apropiado para controlar la frecuencia cardiaca en este paciente?",
+          "options": {
+            "a": "Amiodarona.",
+            "b": "Digoxina.",
+            "c": "Verapamilo.",
+            "d": "Ninguno de los fármacos anteriores."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 3,
+          "number": 4,
+          "pageImage": "assets/pages/page-018.png",
+          "stem": "Una vez en la planta de hospitalización, el farmacéutico revisa la medicación del paciente. ¿Cuál de las respuestas siguientes es un método implícito de revisión de la medicación?",
+          "options": {
+            "a": "Criterios de Beers (American Geriatrics Society).",
+            "b": "Proyecto ACOVE (Assessing Care of Vulnerable Elders).",
+            "c": "Criterios STOPP-START.",
+            "d": "MAI (Medication Appropriateness Index)."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 3,
+          "number": 5,
+          "pageImage": "assets/pages/page-018.png",
+          "stem": "Teniendo en cuenta la clasificación diagnóstica actual de la EPOC (Guía GOLD 2023), ¿a qué grupo diagnóstico pertenece eI paciente?",
+          "options": {
+            "a": "B.",
+            "b": "C.",
+            "c": "D.",
+            "d": "E."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 3,
+          "number": 6,
+          "pageImage": "assets/pages/page-019.png",
+          "stem": "¿Es oportuno plantear alguna recomendación sobre el tratamiento de la 1 EPOC del paciente, siguiendo las recomendaciones actuales (Guía GOLD 2023)?",
+          "options": {
+            "a": "No, la terapia actual es adecuada.",
+            "b": "Sí, debe recomendarse prescribir un LABAY un corticoide por la vía inhalatoria.",
+            "c": "Sí, debe recomendarse prescribir roflumilast, ya que el paciente ha tenido un ingreso por exacerbación de la EPOC.",
+            "d": "Sí, debe recomendarse prescribir un LABA y un LAMA por la vía inhalatoria. CASO CLÍNICO 2 Mujer de 87 años trasladada al servicio hospitalario de urgencias a causa de una caída casual desde su propia altura que le ha provocado una fractura subcapital de la cadera derecha no desplazada, por 10 que se le hace una artroplastia parcial. En el momento del ingreso presenta una buena calidad de vida (Barthel = 95, independiente para las actividades básicas de la vida diaria) e intacta cognitivamente (Pfeiffer = O). Vive con su hija y su nieta en una casa de dos plantas. Ha tenido cinco hijos, dos de ellos ya fallecidos. Tiene un buen soporte familiar. Enfermedades previas: hipertensión arterial, diabetes mellitus de tipo 2, cardiopatía isquémica estable, depresión e insomnio. Medicación habitual: 20 mg de omeprazol antes del desayuno. 1.000 ug de cianocobalamina una vez al mes. 850 mg de metformina en el desayuno y en la cena 100 mg de ácido acetilsalicílico en el almuerzo. 5 mg de bisoprolol en el desayuno. 80 mg fluvastatina en la cena. 10 mg ramipril en el desayuno. 50 mg de sertralina en el desayuno. 1,5 mg de bromazepam en la cena. 1.000 mg de paracetamol cada 8 horas si 10 precisa. 4 mg de tolterodina en el desayuno. En cuanto a síndromes geriátricos, presenta incontinencia urinaria de esfuerzo, depresión, hipoacusia (usa audífono en ambos oídos), déficit visual (que corrige con gafas) y lleva prótesis dental superior e inferior. No constan antecedentes de disfagia. Durante el ingreso presenta episodios de desorientación y desconexión (dice que «tengo que cocinar para muchos invitados»)."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 3,
+          "number": 7,
+          "pageImage": "assets/pages/page-020.png",
+          "stem": "En cuanto a la administración de heparina profiláctica en relación con la 1 intervención quirúrgica, ¿cuándo debería iniciarse?",
+          "options": {
+            "a": "Dentro de las 4 horas previas a la intervención quirúrgica.",
+            "b": "Al menos 12 horas antes de la intervención quirúrgica o al menos 12 horas después.",
+            "c": "En las 6 horas previas a la intervención quirúrgica.",
+            "d": "Justo después de la intervención quirúrgica."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 3,
+          "number": 8,
+          "pageImage": "assets/pages/page-020.png",
+          "stem": "¿Cuál ha de ser la duración de la profilaxis del tromboembolismo venoso?",
+          "options": {
+            "a": "Hasta que la paciente pueda deambular del todo.",
+            "b": "En los casos de tromboplastia de la cadera se sugiere extender la tromboprofilaxis hasta los 35 días.",
+            "c": "Un máximo de 14 días.",
+            "d": "Debe ser tratada durante 20 días con heparina de bajo peso molecular seguida de 10 días con ácido acetilsalicílico."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 3,
+          "number": 9,
+          "pageImage": "assets/pages/page-020.png",
+          "stem": "¿Qué medicamentos de la paciente es más probable que contribuyan a producir delirium postoperatorio?",
+          "options": {
+            "a": "La tolterodina y la enoxaparina.",
+            "b": "La tolterodina y la sertralina.",
+            "c": "La tolterodina y el bromazepam.",
+            "d": "La tolterodina y el bisoprolol."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 3,
+          "number": 10,
+          "pageImage": "assets/pages/page-020.png",
+          "stem": "En el tratamiento del delirium hiperactivo, la piedra angular son las medidas no farmacológicas, pero en determinadas situaciones puede ser razonable utilizar medicamentos. ¿Cuál de los medicamentos siguientes no tiene ningún papel en eI tratamiento del delirium?",
+          "options": {
+            "a": "Haloperidol.",
+            "b": "Risperidona.",
+            "c": "Rivastigmina.",
+            "d": "Quetiapina."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 3,
+          "number": 11,
+          "pageImage": "assets/pages/page-021.png",
+          "stem": "Según los criterios de Beers, ¿cuál de los siguientes grupos de 1 medicamentos no se relaciona con las caídas?",
+          "options": {
+            "a": "Los inhibidores selectivos de la recaptación de la serotonina (ISRS)",
+            "b": "Los anticolinérgicos.",
+            "c": "Las estatinas.",
+            "d": "Las benzodiacepinas."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 3,
+          "number": 12,
+          "pageImage": "assets/pages/page-021.png",
+          "stem": "¿Cuál de las respuestas siguientes no es una herramienta de valoración de la carga anticolinérgica?",
+          "options": {
+            "a": "Escala de Caprini.",
+            "b": "Drug Burden Index (DBI).",
+            "c": "Escala Anticholinergic Cognitive Burden (ACB).",
+            "d": "Anticholinergic Risk Scale (ARS)."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 3,
+          "number": 13,
+          "pageImage": "assets/pages/page-021.png",
+          "stem": "Los inhibidores de la bomba de protones son fármacos que afectan a la absorción de la vitamina B12 y, por tanto, pueden inducir eI déficit de esta. ¿Cuál de los fármacos siguientes también reduce la absorción de la vitamina B12?",
+          "options": {
+            "a": "Ramipril.",
+            "b": "Ácido acetilsalicílico.",
+            "c": "Metformina.",
+            "d": "Tolterodina."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 3,
+          "number": 14,
+          "pageImage": "assets/pages/page-021.png",
+          "stem": "Los anticolinérgicos urinarios son fármacos con escasa eficacia terapéutica. Pero, llegado el caso, ¿en qué situación se podría ensayar su eficacia?",
+          "options": {
+            "a": "Incontinencia urinaria de esfuerzo.",
+            "b": "Incontinencia urinaria de urgencia.",
+            "c": "Incontinencia urinaria funcional.",
+            "d": "Incontinencia urinaria por rebosamiento. o CASO CLÍNICO 3 1 Mujer de 78 años con antecedentes de diabetes mellitus de tipo 2, fibrilación auricular, insuficiencia cardiaca con fracción de eyección reducida, insuficiencia renal crónica en estadio 4 (clasificación KDIGO) y depresión. Presenta una buena calidad de vida (Barthel = 100, independiente para las actividades básicas de la vida diaria) y está intacta cognitivamente (Pfeiffer = 0). En la última analítica destacan los valores siguientes: crCl = 29 mL/min/1,73 m2 TSH = 8,42 PUI/mL c-LDL = 42 mg/Dl Potasio = 5,4 mEq/L HbA1c= Medicación habitual: 20 mg de omeprazol antes del desayuno. 10 mg de dapagliflozina en el desayuno. 60 mg de edoxabán en el desayuno. 200 mg de amiodarona cada 24 horas. 10 pg de nitroglicerina (parche tópico) cada 24 horas. Nitroglicerina por la vía sublingual, si la precisa. 40 mg de furosemida en el desayuno y en el almuerzo. 25 mg de carvedilol en el desayuno y en la cena. 97/103 mg de sacubitrilo/valsartán cada 12 horas. 20/10 mg de rosuvastatina/ezetimiba en la cena. 37,5/325 mg de tramadol/paracetamol cada 12 horas si 10 precisa. 1 mg de lorazepam cada 24 horas. 20 mg de paroxetina en el desayuno. Su médico de familia solicita al farmacéutico la revisión de la medicación."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 3,
+          "number": 15,
+          "pageImage": "assets/pages/page-022.png",
+          "stem": "¿Cuál de los siguientes grupos terapéuticos no reduce la morbimortalidad en eI tratamiento de la insuficiencia cardiaca con fracción de eyección reducida?",
+          "options": {
+            "a": "Betabloqueantes.",
+            "b": "IECA/ARA-II/ARNI.",
+            "c": "Antagonistas de los receptores de mineralocorticoides.",
+            "d": "Diuréticos."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 3,
+          "number": 16,
+          "pageImage": "assets/pages/page-023.png",
+          "stem": "¿Qué betabloqueante no está recomendado en eI tratamiento de la 1 insuficiencia cardiaca con fracción de eyección reducida?",
+          "options": {
+            "a": "Metoprolol.",
+            "b": "Carvedilol.",
+            "c": "Sotalol.",
+            "d": "Bisoprolol."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 3,
+          "number": 17,
+          "pageImage": "assets/pages/page-023.png",
+          "stem": "¿Cuál de las toxicidades siguientes no se relaciona con la amiodarona?",
+          "options": {
+            "a": "Toxicidad tiroidea.",
+            "b": "Toxicidad pulmonar.",
+            "c": "Toxicidad renal.",
+            "d": "Toxicidad hepática."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 3,
+          "number": 18,
+          "pageImage": "assets/pages/page-023.png",
+          "stem": "La paciente presenta un valor de la TSH de 8,42 pUI/mL. Tras cuatro semanas, se repite la determinación de la TSH y también la T4 sérica libre, que da un resultado alto para la TSH (8,01 pUI/mL) y normal para la T4. No presenta síntomas de hipotiroidismo. ¿Cuál ha de ser la recomendación?",
+          "options": {
+            "a": "Iniciar un tratamiento con levotiroxina para reducir el riesgo de eventos cardiovasculares.",
+            "b": "Monitorizar la evolución de la TSH y valorar el balance beneficio-riesgo del tratamiento con levotiroxina si la TSH supera las 10 BUI/mL.",
+            "c": "Monitorizar la evolución de la TSH y valorar el balance beneficio-riesgo del tratamiento con levotiroxina si la TSH supera las 15 gUI/mL.",
+            "d": "Monitorizar la evolución de la TSH y valorar el balance beneficio-riesgo del tratamiento con levotiroxina si la TSH supera las 20 gUI/mL."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 3,
+          "number": 19,
+          "pageImage": "assets/pages/page-023.png",
+          "stem": "¿Cuál de los antidiabéticos siguientes ha demostrado eficacia sobre la reducción de peso en pacientes con diabetes?",
+          "options": {
+            "a": "Insulina.",
+            "b": "Sulfonilureas.",
+            "c": "Inhibidores de la dipeptidil peptidasa de tipo 4 (iDPP-4).",
+            "d": "Inhibidores del cotransportador de la glucosa de tipo 2 (iSGLT-2)."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 3,
+          "number": 20,
+          "pageImage": "assets/pages/page-024.png",
+          "stem": "¿De qué medicamento debe ajustarse la dosis a la función renal de cada 1 paciente?",
+          "options": {
+            "a": "Edoxabán.",
+            "b": "Carvedilol.",
+            "c": "Amiodarona.",
+            "d": "Paroxetina. Preguntas de reserva"
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 3,
+          "number": 21,
+          "pageImage": "assets/pages/page-024.png",
+          "stem": "Señale la respuesta correcta sobre la prescripción de omeprazol a la paciente del caso clínico 3:",
+          "options": {
+            "a": "Es correcta, porque la paciente es mayor de 65 años y tiene prescripciones activas de anticoagulante oral y de ISRS.",
+            "b": "Es correcta, porque la paciente es mayor de 65 años.",
+            "c": "Es correcta, porque es una paciente polimedicada mayor de 65 años.",
+            "d": "Es correcta, porque es una paciente mayor de 65 años en tratamiento analgésico."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 3,
+          "number": 22,
+          "pageImage": "assets/pages/page-024.png",
+          "stem": "La paciente del caso clínico 3 está en tratamiento hipoglucemiante con dapagliflozina, la cual pierde eficacia con el empeoramiento de la función renal de la paciente. ¿Cuál es la opción más adecuada para este caso?",
+          "options": {
+            "a": "Metformina.",
+            "b": "Pioglitazona.",
+            "c": "Dulaglutida.",
+            "d": "Insulina."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 3,
+          "number": 23,
+          "pageImage": "assets/pages/page-024.png",
+          "stem": "Una vez iniciada la suplementación con vitamina D en la paciente del caso clínico 2, ¿cuándo se recomienda monitorizar su nivel?",
+          "options": {
+            "a": "Ala semana.",
+            "b": "Alas dos semanas.",
+            "c": "Al mes.",
+            "d": "A los 3-4 meses."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 3,
+          "number": 24,
+          "pageImage": "assets/pages/page-025.png",
+          "stem": "En el tratamiento del delirium postoperatorio, la clave es la prevención. 1 ¿Cuál de las acciones siguientes ayuda a prevenir el riesgo de delirium en la paciente del caso clínico 2?",
+          "options": {
+            "a": "Cambiar a la paciente de habitación.",
+            "b": "Limitar las visitas a la habitación de la paciente.",
+            "c": "Inmovilizar a la paciente.",
+            "d": "Proporcionar a la paciente sus audífonos y las gafas para evitar la discapacidad sensorial."
+          },
+          "correct": "d"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Nutrición parenteral. Elaboración de preparados estériles y no",
+      "questions": [
+        {
+          "theme": 4,
+          "number": 1,
+          "pageImage": "assets/pages/page-026.png",
+          "stem": "Una mujer de 62 años ingresa con carácter urgente con diagnóstico de tumor estromal gastrointestinal, tratado por medio de resección del tumor. En eI momento del ingreso, estos son algunos datos antropométricos y analíticos de interés: albúmina, 2,4 g/dL; glucosa, 120 mg/dL; colesterol total, 89 mg/dl; sodio, 135 mEq/L; potasio, 3,5 mEq/L; urea, 75 mg/dL. La paciente ha perdido el 12,5 % de su peso habitual en los últimos seis meses y el índice de masa corporal en esos momentos es de 21,47 kg/m2. En eI postoperatorio inmediato se le prescribe nutrición parenteral por la vía periférica, que se le retira en eI quinto día del postoperatorio al reintroducir la dieta oral al cuarto día. Señale la afirmación correcta sobre la prescripción de nutrición parenteral periférica en este caso.",
+          "options": {
+            "a": "Es incorrecta, porque era necesario esperar a que pasaran de tres a cinco días de ayuno antes de iniciar cualquier acción de soporte nutricional.",
+            "b": "Es incorrecta, porque a causa de la inestabilidad metabólica y hemodinámica que se observa a partir de los datos de la analítica, era necesaria una actitud más conservadora y no iniciar la nutrición parenteral periférica hasta que la paciente estuviese estable.",
+            "c": "Es correcta, porque se trata de una paciente que ingresa con malnutrición grave que requiere una intervención inmediata que le permita recuperarse mejor y más rápidamente.",
+            "d": "Es correcta, porque en el postoperatorio inmediato de los pacientes oncológicos sometidos a la resección de un tumor es la primera medida recomendada."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 4,
+          "number": 2,
+          "pageImage": "assets/pages/page-026.png",
+          "stem": "¿En qué condiciones es razonable la nutrición parenteral periférica?",
+          "options": {
+            "a": "Cuando el ingreso hospitalario no dura más de 10-14 días.",
+            "b": "Como nutrición suplementaria o en las etapas de transición cuando la ingesta por la vía oral es subóptima.",
+            "c": "Cuando los accesos venosos centrales no se justifican clínicamente o no son posibles.",
+            "d": "Todas las respuestas anteriores son correctas."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 4,
+          "number": 3,
+          "pageImage": "assets/pages/page-027.png",
+          "stem": "Señale la afirmación falsa respecto a las recomendaciones de la 1 Sociedad Europea de Nutrición Clínica y Metabolismo (ESPEN) respecto al soporte nutricional de los pacientes con cáncer:",
+          "options": {
+            "a": "EI aporte de proteínas ha de ser, como mínimo, de 1 g/kg/día, con un objetivo de 1,2-2 g/kg/día.",
+            "b": "En los casos de pacientes con pérdida de peso y resistencia a la insulina se recomienda incrementar el aporte energético basándose en el aporte lipídico.",
+            "c": "EI aporte energético total necesario, si no se hace individualización alguna, es similar al de las personas sanas: 25-30 kcal/kg/día.",
+            "d": "Se recomiendan dosis altas de micronutrientes, independientemente de la presencia de déficits concretos."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 4,
+          "number": 4,
+          "pageImage": "assets/pages/page-027.png",
+          "stem": "Señale la afirmación falsa respecto al control nutricional de los pacientes con cáncer gástrico:",
+          "options": {
+            "a": "EI soporte nutricional debe consistir en las mismas recomendaciones que se dan a cualquier otro tipo de paciente: optimizar la dieta oral debe ser el primer paso.",
+            "b": "EI uso rutinario de la nutrición parenteral no está recomendado en los casos de pacientes en tratamiento con quimioterapia, con o sin radioterapia, ya que puede ser perjudicial para los pacientes con el tracto gastrointestinal funcionante.",
+            "c": "En los casos de pacientes con cáncer avanzado en tratamiento con quimioterapia no se recomienda usar fórmulas enriquecidas con ácidos grasos omega-3.",
+            "d": "En los casos de pacientes a quienes se les ha hecho una yeyunostomía en el proceso quirúrgico, la nutrición enteral debe comenzar en las primeras 24 horas después de la operación, con preferencia por las fórmulas poliméricas sobre las oligoméricas."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 4,
+          "number": 5,
+          "pageImage": "assets/pages/page-028.png",
+          "stem": "Las reacciones de hipersensibilidad a la nutrición parenteral total son 1 realmente raras, pero si ocurren pueden comprometer eI soporte nutricional de los pacientes que no tienen otro medio de obtener calorías y nutrientes. Señale la afirmación correcta en referencia a este tema:",
+          "options": {
+            "a": "Una osmolaridad alta de la nutrición parenteral total se ha descrito como causa de reacciones de hipersensibilidad.",
+            "b": "La mayor parte de las reacciones alérgicas tienen implicaciones sistémicas graves.",
+            "c": "Los test cutáneos no son útiles para confirmar la alergia a los componentes de la nutrición parenteral total.",
+            "d": "Entre los alérgenos descritos habitualmente no se ha dado el caso de reacción a las multivitaminas."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 4,
+          "number": 6,
+          "pageImage": "assets/pages/page-028.png",
+          "stem": "¿Cuál de las opciones siguientes no es recomendable para aumentar la estabilidad de una nutrición parenteral?",
+          "options": {
+            "a": "Eliminar el aire remanente en la bolsa al finalizar la nutrición parenteral.",
+            "b": "Obtener un pH final inferior a 3.",
+            "c": "Alcanzar una concentración final de aminoácidos superior al 2 %.",
+            "d": "En presencia de aminoácidos, utilizar soluciones de glucosa de concentración alta."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 4,
+          "number": 7,
+          "pageImage": "assets/pages/page-028.png",
+          "stem": "¿Cuál de las respuestas siguientes es una de las recomendaciones para disminuir la formación de peróxidos en la elaboración de una nutrición parenteral?",
+          "options": {
+            "a": "Utilizar bolsas monocapa.",
+            "b": "Utilizar lípidos con contenido alto de triglicéridos de cadena media (MCT).",
+            "c": "Evitar soluciones de aminoácidos con bisulfitos.",
+            "d": "Almacenaje a la temperatura ambiente."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 4,
+          "number": 8,
+          "pageImage": "assets/pages/page-029.png",
+          "stem": "Señale la afirmación correcta sobre eI orden de adición de los distintos 1 componentes en la elaboración de una nutrición parenteral:",
+          "options": {
+            "a": "EI calcio y el fosfato deben añadirse de forma consecutiva al inicio de la elaboración.",
+            "b": "La emulsión lipídica debe añadirse al inicio de la elaboración, porque así proporcionará estabilidad a la mezcla.",
+            "c": "EI orden de adición de los componentes no afecta a la estabilidad de la nutrición parenteral.",
+            "d": "Una opción es mezclar primero la glucosa con los aminoácidos y posteriormente añadir los electrolitos y los oligoelementos, adicionando el calcio al final y nunca de forma consecutiva al fosfato."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 4,
+          "number": 9,
+          "pageImage": "assets/pages/page-029.png",
+          "stem": "Señale la afirmación falsa sobre los límites de electrolitos en la composición de la nutrición parenteral:",
+          "options": {
+            "a": "Magnesio: 30 mEq/L.",
+            "b": "Sodio: 180 mEq/L.",
+            "c": "Potasio: 100 mEq/L.",
+            "d": "Calcio (mEq/L) + fosfato (mmol/L) 30 mEq/L."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 4,
+          "number": 10,
+          "pageImage": "assets/pages/page-029.png",
+          "stem": "La precipitación de fosfato cálcico en una nutrición parenteral es favorecida por uno de los factores siguientes. Señálelo:",
+          "options": {
+            "a": "Concentración más baja de calcio y fosfato.",
+            "b": "Concentraciones altas de glucosa y aminoácidos.",
+            "c": "Fuentes de calcio orgánicas.",
+            "d": "La precipitación es mayor si se adiciona primero el calcio y luego el fosfato."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 4,
+          "number": 11,
+          "pageImage": "assets/pages/page-029.png",
+          "stem": "Respecto a los requisitos de las zonas para preparación estéril, al no haber una esterilización terminal el control microbiológico del entorno es muy importante. ¿Qué grado ha de tener el entorno de la zona de trabajo que rodea las cabinas, teniendo en cuenta que los materiales de partida que se manipulan sean estériles?",
+          "options": {
+            "a": "Grado D (clasificación de partículas del aire ISO 8).",
+            "b": "Grado A (clasificación de partículas del aire ISO 4).",
+            "c": "Grado C (clasificación de partículas del aire ISO 7/8).",
+            "d": "Grado B (clasificación de partículas del aire ISO 5)."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 4,
+          "number": 12,
+          "pageImage": "assets/pages/page-030.png",
+          "stem": "En la zona de trabajo de una cabina de flujo laminar donde se llevan a cabo las preparaciones estériles, ¿cuál es eI número máximo permitido de partículas por metro cúbico con tamaño igual o superior a 5 micras?",
+          "options": {
+            "a": "50.",
+            "b": "5.",
+            "c": "15.",
+            "d": "20."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 4,
+          "number": 13,
+          "pageImage": "assets/pages/page-030.png",
+          "stem": "Señale la afirmación falsa sobre eI control de calidad del producto terminado:",
+          "options": {
+            "a": "En el caso de las preparaciones para stock, hay que tomar muestras del producto terminado.",
+            "b": "En el caso de preparaciones de estériles compuestas por más de 50 unidades por lote, hay que hacer un control de calidad fisicoquímico y microbiológico antes de la aprobación y la liberación del producto terminado.",
+            "c": "En el caso de preparaciones normalizadas tras la validación del proceso, el farmacéutico responsable debe indicar qué controles de calidad hay que hacer sobre el producto terminado.",
+            "d": "En el caso de preparaciones extemporáneas, hay que poner más énfasis en los controles en proceso y en los análisis no destructivos del producto acabado."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 4,
+          "number": 14,
+          "pageImage": "assets/pages/page-030.png",
+          "stem": "Señale la afirmación falsa sobre la validación del proceso de preparaciones normalizadas:",
+          "options": {
+            "a": "La validación del proceso permite verificar por medio de documentos escritos que el proceso llevado a cabo en los parámetros establecidos puede ofrecer resultados eficaces y reproducibles para hacer una preparación que cumpla las especificaciones y los atributos de calidad predeterminados.",
+            "b": "Debe repetirse la validación (revalidación) en caso de modificaciones importantes, a fin de garantizar que los cambios en el proceso o en los equipos no afectan negativamente a las características del proceso ni a la calidad de la preparación.",
+            "c": "En ningún caso se puede validar el proceso de forma retrospectiva, basándose en los datos acumulados y los resultados clínicos.",
+            "d": "Hay que evaluar los procesos periódicamente para confirmar que siguen siendo válidos, aunque no se hayan producido cambios significativos respecto al estado validado inicialmente."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 4,
+          "number": 15,
+          "pageImage": "assets/pages/page-031.png",
+          "stem": "La matriz de riesgos de preparaciones no estériles ayuda a decidir el 1 nivel del sistema de calidad que debe aplicarse. Señale la afirmación falsa:",
+          "options": {
+            "a": "Si el conjunto de letras contiene al menos una D, la preparación se considera una preparación de riesgo alto.",
+            "b": "Si el conjunto de letras contiene menos de tres B (ninguna C ni D) se considera una preparación de riesgo bajo.",
+            "c": "En preparaciones de riesgo medio es necesaria la preparación a cargo del servicio de farmacia en la sala blanca.",
+            "d": "Es posible hacer algunas preparaciones de riesgo bajo en la unidad de enfermería en la planta de hospitalización."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 4,
+          "number": 16,
+          "pageImage": "assets/pages/page-031.png",
+          "stem": "Las preparaciones para stock son las que se llevan a cabo con antelación a la administración y se almacenan hasta que se solicita el suministro. ¿Qué deben contener obligatoriamente las instrucciones de preparación?",
+          "options": {
+            "a": "Ubicación final de la preparación.",
+            "b": "Vía de administración.",
+            "c": "Condiciones de acondicionamiento primario, etiquetado y almacenamiento.",
+            "d": "Iniciales del nombre del farmacéutico responsable."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 4,
+          "number": 17,
+          "pageImage": "assets/pages/page-031.png",
+          "stem": "Desde eI servicio de pediatría llega al servicio de farmacia la solicitud siguiente: Mercaptopurina 5 mg, 50 papelillos Firmado. Dr. Álvarez, n.0 de colegiado 98765 Fecha: 1510212023 ¿Qué es dicha solicitud?",
+          "options": {
+            "a": "Una fórmula magistral pediátrica.",
+            "b": "Un preparado oficinal pediátrico.",
+            "c": "No es una fórmula magistral, puesto que la mercaptopurina está comercializada.",
+            "d": "Un producto intermedio, porque los papelillos no se consideran material de acondicionamiento."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 4,
+          "number": 18,
+          "pageImage": "assets/pages/page-032.png",
+          "stem": "La elaboración de fórmulas orales líquidas es una parte muy importante 1 de las preparaciones no estériles elaboradas en una unidad de farmacotecnia del servicio de farmacia hospitalaria. La demanda asistencial en este campo se ha incrementado en los últimos años, principalmente para dar respuesta a las necesidades farmacoterapéuticas de la población pediátrica. Señale la afirmación falsa:",
+          "options": {
+            "a": "Una de las ventajas principales de las fórmulas orales líquidas es la disolución del principio activo, que mejora la absorción y la acción terapéutica.",
+            "b": "Los conservantes más utilizados son ácido benzoico, benzoato sódico y parabenos (metilparabeno, propilparabeno).",
+            "c": "Para elaborar fórmulas orales líquidas que utilizan preparaciones inyectables en ampollas como fuente de principio activo se recomienda siempre hacer filtración de partículas a través de un filtro de 5 micras.",
+            "d": "Los antioxidantes más utilizados son los sulfitos y el ácido ascórbico."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 4,
+          "number": 19,
+          "pageImage": "assets/pages/page-032.png",
+          "stem": "En la elaboración de fórmulas orales líquidas, los disolventes no acuosos, hidrosolubles e hidromiscibles se usan cuando los principios activos son insolubles en agua o sufren degradación por hidrólisis. EI etanol (o alcohol etílico) es el más importante. Dependiendo de la edad del paciente al que vaya destinada la fórmula se determina la cantidad límite de etanol que no debe excederse. Señale la respuesta correcta:",
+          "options": {
+            "a": "Adultos y niños mayores de 12 años: no debe excederse el 10 %.",
+            "b": "Niños entre 6 y 12 años: no debe excederse el 7 96.",
+            "c": "Niños menores de 6 años: no debe excederse el 1 %.",
+            "d": "Niños menores de 6 años: no puede utilizarse alcohol. i:"
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 4,
+          "number": 20,
+          "pageImage": "assets/pages/page-033.png",
+          "stem": "EI servicio de pediatría solicita al servicio de farmacia que facilite eI 1 tratamiento tuberculostático para un paciente ingresado y pide una formulación conjunta con los fármacos orales de primera línea: isoniacida, rifampicina, pirazinamida y etambutol. Señale la afirmación falsa:",
+          "options": {
+            "a": "Los fármacos antituberculosos tienen características fisicoquímicas diferentes.",
+            "b": "No se dispone de bibliografía que respalde la estabilidad fisicoquímica de una formulación combinada con tres o cuatro fármacos antituberculosos en solución o suspensión.",
+            "c": "Para la isoniacida, el vehículo de elección es el sorbitol.",
+            "d": "La pirazinamida, la isoniazida y el etambutol pueden formularse con sacarosa. Preguntas de reserva"
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 4,
+          "number": 21,
+          "pageImage": "assets/pages/page-033.png",
+          "stem": "La farmacopea europea propone estándares para los siguientes grados de calidad del agua destinada a elaborar medicamentos: agua para inyección, agua purificada y agua altamente purificada. Señale la respuesta correcta sobre eI grado mínimo de calidad del agua exigido en los casos siguientes:",
+          "options": {
+            "a": "Preparados estériles oftálmicos: agua purificada.",
+            "b": "Soluciones estériles para irrigación: agua purificada.",
+            "c": "Limpieza final de material y equipos utilizados en la elaboración de productos no estériles: es suficiente con agua potable.",
+            "d": "Limpieza final de material y equipos que se utilizan para elaborar productos estériles no parenterales: agua para inyección."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 4,
+          "number": 22,
+          "pageImage": "assets/pages/page-034.png",
+          "stem": "La utilización del suero autólogo en oftalmología viene determinada por 1 la necesidad de encontrar sustitutos lagrimales para los casos de ojo seco. EI servicio de farmacia interviene activamente en el proceso de elaboración a partir de una donación de sangre autóloga del paciente. ¿Cuál de las respuestas siguientes es incorrecta respecto a la preparación?",
+          "options": {
+            "a": "Para obtener el suero, la sangre se centrifuga a una velocidad entre 1.500 y 5.000 rpm.",
+            "b": "La concentración habitual de la preparación es del 20 %, aunque en la literatura científica se han descrito concentraciones diversas (habitualmente entre el 10 % y el 50 %).",
+            "c": "La dilución del suero se lleva a cabo con suero fisiológico o solución salina balanceada.",
+            "d": "EI producto acabado debe conservarse en la nevera (2-8 0C) y no se puede congelar."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 4,
+          "number": 23,
+          "pageImage": "assets/pages/page-034.png",
+          "stem": "En el campo de las alergias a los medicamentos, eI servicio de farmacia tiene un papel importante a la hora de preparar las muestras y las diluciones que se usarán en las pruebas de provocación y desensibilización. Señale la afirmación falsa:",
+          "options": {
+            "a": "EI objetivo de las pruebas de desensibilización no es diagnóstico.",
+            "b": "Las diluciones iniciales en las pruebas de provocación son mayores.",
+            "c": "Una prueba de provocación con cuatro pasos o más puede inducir tolerancia.",
+            "d": "En un caso de reacción de hipersensibilidad, en una desensibilización hay que parar temporalmente, tratarlo y volver a empezar."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 4,
+          "number": 24,
+          "pageImage": "assets/pages/page-035.png",
+          "stem": "La elaboración de fórmulas orales líquidas —principalmente las 1 destinadas a la población pediátrica— es una parte muy importante del trabajo de una unidad de farmacotecnia de un servicio de farmacia hospitalaria. La demanda asistencial en este campo se ha incrementado en los últimos años. Señale la afirmación falsa sobre los aspectos que deben tenerse en cuenta a la hora de considerar una especialidad farmacéutica parenteral como fuente de principio activo en una fórmula oral líquida para pacientes pediátricos:",
+          "options": {
+            "a": "EI disolvente de la especialidad no es importante siempre que se conozcan sus características fisicoquímicas.",
+            "b": "La biodisponibilidad oral de etopósido y mesna es del 50 %, aproximadamente; si estos fármacos se administran por la vía oral, la dosis debe ser el doble de la dosis destinada a la vía intravenosa.",
+            "c": "La capacidad de taponamiento de los excipientes de la solución inyectable puede ser un factor que deba tenerse en cuenta para no comprometer la estabilidad de la fórmula final.",
+            "d": "Hay que saber el pH de estabilidad del principio activo en la solución. Si se añade algún conservante a la fórmula oral, es necesario saber el rango de pH en el que mantiene la actividad antimicrobiana y comprobar si dicho pH es compatible con el principio activo."
+          },
+          "correct": "a"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Atención farmacéutica a pacientes críticos",
+      "questions": [
+        {
+          "theme": 5,
+          "number": 1,
+          "pageImage": "assets/pages/page-036.png",
+          "stem": "B 1 Una mujer de 50 kg de peso y 150 cm de talla ingresa en la UCI por una neumonía asociada a la ventilación mecánica y desarrolla un shock séptico, por 10 que es necesaria la resucitación inmediata con fluidos. En la analítica destacan los valores siguientes: Na+: 140 mmol/L; Cl-: 113 mmol/L; K+: 4 mmol/L; creatinina: 1,5 mg/dL; pH: 7,28. ¿Cuál de las acciones siguientes es más adecuada?",
+          "options": {
+            "a": "1.000 mL de cloruro sódico al 0,9 % en las primeras tres horas.",
+            "b": "1.800 mL de cloruro sódico al 0,9 % en las primeras tres horas.",
+            "c": "1.800 mL de solución de lactato de Ringer en las primeras tres horas.",
+            "d": "400 mL de albúmina al 5 %."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 5,
+          "number": 2,
+          "pageImage": "assets/pages/page-036.png",
+          "stem": "La presión arterial media de la paciente del caso anterior es de 55 mmHg, la ScV02 es del 63 % y el lactato es de 4 mmol/L. ¿Qué vasoactivo es el más recomendado para iniciar el tratamiento?",
+          "options": {
+            "a": "Dopamina.",
+            "b": "Norepinefrina.",
+            "c": "Vasopresina.",
+            "d": "Terlipresina."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 5,
+          "number": 3,
+          "pageImage": "assets/pages/page-036.png",
+          "stem": "En la reevaluación, la presión arterial media de la paciente es de 68 mmHg, la ScV02 es del 65 0/0, el flujo diurético es de 0,3 mL/kg/h y eI lactato es de 3,5 mmol/L. ¿Cuál es la opción más recomendada para añadir al tratamiento?",
+          "options": {
+            "a": "Dobutamina.",
+            "b": "Levosimendán.",
+            "c": "Epinefrina.",
+            "d": "Vasopresina."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 5,
+          "number": 4,
+          "pageImage": "assets/pages/page-036.png",
+          "stem": "¿Cuál de las respuestas siguientes se puede considerar como indicador de reacción adversa a un medicamento?",
+          "options": {
+            "a": "Enoxaparina.",
+            "b": "Flumazenil.",
+            "c": "Dopamina.",
+            "d": "Ticagrelor."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 5,
+          "number": 5,
+          "pageImage": "assets/pages/page-037.png",
+          "stem": "Un paciente ingresado en la UCI a causa de un politraumatismo es 1 incapaz de tolerar la dieta oral, de modo que se Ie ha colocado una sonda nasogástrica para proporcionarle alimentación enteral. Lleva 24 horas en la UCI y presenta los siguientes parámetros analíticos: creatinina, 1,8 mg/dL; aclaramiento de la creatinina, 40 mL/min; Na+, 140 mmol/L; K+, 4,3 mmol/L; PCR, 18. EI peso del paciente es de 80 kg, la talla es de 175 cm y eI IMC es de 26 kg/m2. Al hacer los cálculos de requerimientos, ¿cuál de los siguientes requerimientos proteicos está más recomendado para la situación del paciente, según la ESPEN?",
+          "options": {
+            "a": "De 0,6 a 0,8 g/kg/día de proteína.",
+            "b": "0,8 g/kg/día de proteína e incrementarla gradualmente hasta 1 g/kg/día.",
+            "c": "1 g/kg/día de proteína e incrementarla gradualmente hasta 1,3 g/kg/día.",
+            "d": "De 1,3 a 1,7 g/kg/día de proteína."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 5,
+          "number": 6,
+          "pageImage": "assets/pages/page-037.png",
+          "stem": "En el caso de un paciente con pancreatitis aguda en tratamiento con nutrición parenteral total desde hace un mes y que ha desarrollado colestasis, ¿con cuál de los siguientes micronutrientes aportados en la nutrición parenteral total hay que tener precaución dada su posible toxicidad por acumulación?",
+          "options": {
+            "a": "Molibdeno.",
+            "b": "Selenio.",
+            "c": "Zinc.",
+            "d": "Manganeso."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 5,
+          "number": 7,
+          "pageImage": "assets/pages/page-038.png",
+          "stem": "Una paciente de 65 años y 80 kg de peso ingresa en la UCI a causa de 1 pancreatitis aguda. Está en dieta absoluta porque presenta dolor abdominal y por ello se le administra nutrición parenteral. Fuma dos paquetes de tabaco al día y consume alcohol a menudo. Datos de la analítica: sodio, 139 mEq/L; potasio, 3,3 mEq/L; CI, 102 mEq/L; BUN, 14 mg/dL; CICr, 0,8 mg/dL; calcio, 7,6 mg/dL: fósforo, 2,2 mg/dL; magnesio, 1,5 mg/dL, y albúmina, 2,5 g/dL. ¿Cuál es el aporte de reposición de potasio y fósforo más adecuado para esta paciente?",
+          "options": {
+            "a": "40 mEq de cloruro de potasio a través de sonda nasogástrica en dos dosis y fosfato NM en sobres a través de sonda nasogástrica, igualmente en dos dosis.",
+            "b": "30 mmol de fosfato monopotásico por la vía intravenosa en una dosis, seguido de 40 mEq de cloruro potásico a través de sonda nasogástrica en dos dosis.",
+            "c": "60 mmol de fosfato monopotásico por la vía intravenosa en una dosis.",
+            "d": "40 mEq de cloruro potásico por la vía intravenosa en una dosis y 30 mmol fosfato monopotásico por la vía intravenosa en una dosis."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 5,
+          "number": 8,
+          "pageImage": "assets/pages/page-038.png",
+          "stem": "Un paciente diagnosticado de síndrome de secreción inadecuada de la hormona antidiurética (SIADH) ingresa en la UCI por sepsis. En la analítica, el valor de Na+ es de 118 mmol/L. Además, presenta letargia y convulsiones. ¿Cuál es el tratamiento inicial más apropiado?",
+          "options": {
+            "a": "Restricción de líquidos a < 1,000 mL/día.",
+            "b": "Cloruro sódico al 0,9 % (0,5-1 mL/kg/h).",
+            "c": "Cloruro sódico al 3 %, 150 mL en 20 minutos.",
+            "d": "Restricción de líquido, furosemida y tolvaptán."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 5,
+          "number": 9,
+          "pageImage": "assets/pages/page-038.png",
+          "stem": "Un paciente con hipertensión y alergia a las penicilinas y las pirazolonas es ingresado en la UCI por una posible intoxicación por metanol. Presenta acidosis metabólica grave (pH < 7,2) y nivel de metanol de 50 mg/dL. ¿Cuál es eI tratamiento más adecuado?",
+          "options": {
+            "a": "Carbón activo y tiamina.",
+            "b": "Hemodiálisis y fomepizol.",
+            "c": "Hemodiálisis y etanol.",
+            "d": "Hemodiálisis."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 5,
+          "number": 10,
+          "pageImage": "assets/pages/page-039.png",
+          "stem": "¿Cuál de los factores siguientes se considera que afecta en mayor grado al aclaramiento de los medicamentos por medio de la terapia de reemplazo renal continuo?",
+          "options": {
+            "a": "Volumen de distribución.",
+            "b": "Peso molecular.",
+            "c": "Unión a proteínas.",
+            "d": "Lipofilia."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 5,
+          "number": 11,
+          "pageImage": "assets/pages/page-039.png",
+          "stem": "Plantéese el caso de un hombre de 36 años sin antecedentes de interés y que presenta dolor de oído de catorce días de evolución, cefalea, rigidez cervical, alucinaciones, drenaje purulento en el oído derecho, fiebre de 38,6 0C y un número de leucocitos de 22.000 células/mm3. ¿Cuál de los siguientes tratamientos empíricos es más adecuado?",
+          "options": {
+            "a": "Ceftriaxona, vancomicina, ampicilina y aciclovir.",
+            "b": "Cefepima, vancomicina, ampicilina y aciclovir.",
+            "c": "Ceftriaxona, vancomicina y aciclovir.",
+            "d": "Cefepima y aciclovir."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 5,
+          "number": 12,
+          "pageImage": "assets/pages/page-039.png",
+          "stem": "¿Qué combinación es adecuada para sellar eI catéter en eI caso de un paciente crítico con una bacteriemia por catéter?",
+          "options": {
+            "a": "Enterococo sensible a la ampicilina / sellado de 2 mg/mL de vancomicina.",
+            "b": "Staphylococcus sensible a la meticilina / 5 mg/mL de vancomicina.",
+            "c": "Bacilo gramnegativo / 0,5 mg/mL de ceftazidima.",
+            "d": "Infección mixta / 0,2 mg/mL de ciprofloxacino."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 5,
+          "number": 13,
+          "pageImage": "assets/pages/page-039.png",
+          "stem": "Señale la afirmación falsa sobre el tratamiento farmacológico durante una parada cardiaca con ritmos desfibrilables, según las guías de 2021 del European Resuscitation Council:",
+          "options": {
+            "a": "Hay que administrar 300 mg de amiodarona por la vía intravenosa a los pacientes adultos en parada cardiaca en FV/TVSP después de la tercera descarga.",
+            "b": "Hay que administrar una dosis adicional de 300 mg de amiodarona por la vía intravenosa tras la quinta descarga.",
+            "c": "Como alternativa a la amiodarona se pueden utilizar 100 mg de lidocaína por la vía intravenosa después de la tercera descarga.",
+            "d": "También, como alternativa, se puede administrar un bolo adicional de 50 mg de lidocaína por la vía intravenosa tras la quinta descarga."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 5,
+          "number": 14,
+          "pageImage": "assets/pages/page-040.png",
+          "stem": "¿Cuál de las respuestas siguientes es uno de los mecanismos habituales 1 por los cuales se altera la absorción de medicamentos en los pacientes B críticos?",
+          "options": {
+            "a": "Flujo sanguíneo aumentado en el intestino delgado.",
+            "b": "Incremento de la albúmina sérica.",
+            "c": "Disminución del flujo sanguíneo en los tejidos subcutáneos.",
+            "d": "Disminución del volumen corporal total."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 5,
+          "number": 15,
+          "pageImage": "assets/pages/page-040.png",
+          "stem": "¿Cuál es el orden adecuado para administrar los medicamentos siguientes en una intubación de secuencia rápida de un paciente joven sin antecedentes de interés?",
+          "options": {
+            "a": "Rocuronio etomidato midazolam.",
+            "b": "Fentanilo succinilcolina propofol.",
+            "c": "Atropina -4 rocuronio etomidato.",
+            "d": "Fentanilo etomidato succinilcolina."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 5,
+          "number": 16,
+          "pageImage": "assets/pages/page-040.png",
+          "stem": "¿Cuál de las siguientes dosis y duraciones de acción son adecuadas en una intubación de secuencia rápida?",
+          "options": {
+            "a": "1-3 pg/kg de fentanilo por la vía intravenosa / duración de acción de 30-60 minutos.",
+            "b": "4-10 mg/kg de ketamina por la vía intravenosa / duración de acción de 5-15 minutos.",
+            "c": "1-2 mg/kg de succinilcolina / duración de acción de 10-30 minutos.",
+            "d": "0,08-0,1 mg/kg de rocuronio por la vía intravenosa / duración de acción de 30-60 minutos."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 5,
+          "number": 17,
+          "pageImage": "assets/pages/page-041.png",
+          "stem": "Un hombre de 30 años acude al servicio hospitalario de urgencias por 1 taquicardia, náuseas, vómitos y dolor abdominal. Tiene diabetes mellitus de tipo 1 y refiere una pérdida de peso de 5 kg en los últimos días, además de poliuria y polidipsia. En la exploración se observa frecuencia cardiaca de 100 Ipm y tensión arterial de 90/60 mmHg, y en la analítica destacan glucemia de 300 mg/dL, pH de 6,5, bicarbonato sérico de 8 mmol/L y potasio sérico de 2,8 mEq/L. ¿Cuál es el abordaje más adecuado?",
+          "options": {
+            "a": "Corregir la hipovolemia administrando suero fisiológico, habiendo titulado la dosis inicial a un ritmo de 250-500 mL/h, de acuerdo con los parámetros hemodinámicos y la producción de orina.",
+            "b": "Administrar un bolo de insulina rápida humana de 0,1 Ul/kg, seguido de una perfusión continua de insulina a 0,1 Ul/kg/h. Hay que titular la dosis para conseguir reducir la glucemia a razón de 50-75 mg/dL/h.",
+            "c": "Reponer potasio en proporción de 20-30 mEq por cada litro de suero de manera simultánea a la perfusión de insulina.",
+            "d": "EI paciente no requiere aporte de bicarbonato sódico por la vía intravenosa en este momento."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 5,
+          "number": 18,
+          "pageImage": "assets/pages/page-041.png",
+          "stem": "¿Cuáles deben ser las consideraciones más importantes en eI caso de un paciente crítico en el final de la vida?",
+          "options": {
+            "a": "Control del dolor, control estricto de la glucemia y control de las secreciones.",
+            "b": "Control de los signos vitales rutinarios, suspensión de los medicamentos innecesarios y control de las secreciones.",
+            "c": "Control del dolor, control de las secreciones y suspensión de los medicamentos innecesarios.",
+            "d": "Suspensión de los medicamentos innecesarios, inserción de una sonda Foley y tratamiento para las náuseas y los vómitos."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 5,
+          "number": 19,
+          "pageImage": "assets/pages/page-042.png",
+          "stem": "Un hombre de 70 años ingresa en la UCI con fracturas múltiples 1 causadas por un accidente de tráfico. Entre sus antecedentes destaca la hipertensión. Los valores en la analítica están dentro de la normalidad. En cuanto a las constantes vitales, tiene una tensión arterial de 175/95 mmHg y una frecuencia cardiaca de 110 Ipm. ¿Qué sedantes son los más adecuados, inicialmente, para este paciente?",
+          "options": {
+            "a": "Perfusión de fentanilo y perfusión de midazolam.",
+            "b": "Perfusión de propofol y fentanilo a demanda.",
+            "c": "Midazolam a demanda y fentanilo a demanda.",
+            "d": "Perfusión de fentanilo y perfusión de propofol."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 5,
+          "number": 20,
+          "pageImage": "assets/pages/page-042.png",
+          "stem": "Señale la afirmación correcta sobre los medicamentos que se usan para controlar la agitación en la UCI:",
+          "options": {
+            "a": "La dexmedetomidina reduce el tiempo de estancia hospitalaria, la duración de la ventilación mecánica y la incidencia y la duración del delirio, en comparación con el midazolam.",
+            "b": "La lipofilia baja y el volumen alto de distribución de midazolam pueden producir una acumulación significativa del fármaco en los pacientes críticos.",
+            "c": "La dexmedetomidina presenta una unión baja a las proteínas plasmáticas.",
+            "d": "Se recomienda aplicar una técnica aséptica estricta en la preparación de las diluciones de propofol descartando los remanentes de los viales y cambiando los equipos cada 24 horas para evitar el riesgo de contaminación. Preguntas de reserva"
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 5,
+          "number": 21,
+          "pageImage": "assets/pages/page-042.png",
+          "stem": "¿Cuál de los siguientes agentes antitrombóticos no está recomendado en las intervenciones coronarias percutáneas, a causa de una incidencia más alta de trombosis?",
+          "options": {
+            "a": "Fondaparinux.",
+            "b": "Bivalirudina.",
+            "c": "Enoxaparina.",
+            "d": "Heparina no fraccionada"
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 5,
+          "number": 22,
+          "pageImage": "assets/pages/page-043.png",
+          "stem": "¿Cuál de las siguientes alteraciones fisiológicas en los pacientes críticos 1 produce cambios farmacocinéticos que requieren disminuir las dosis de los medicamentos?",
+          "options": {
+            "a": "Sobrecarga de volumen.",
+            "b": "Alteración del flujo sanguíneo hepático.",
+            "c": "Aumento del aclaramiento renal.",
+            "d": "Alteración de la penetración tisular."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 5,
+          "number": 23,
+          "pageImage": "assets/pages/page-043.png",
+          "stem": "Señale la afirmación correcta sobre el abordaje de los casos de shock séptico:",
+          "options": {
+            "a": "Hay que tratar la causa del shock, por 10 que debe iniciarse un tratamiento empírico con antimicrobianos en las primeras dos horas de la orientación diagnóstica.",
+            "b": "EI tratamiento inicial de elección son los fármacos vasopresores, entre los cuales la noradrenalina es el de primera elección porque incrementa la resistencia vascular sistémica y no aumenta el gasto cardiaco.",
+            "c": "Los fluidos de elección son los cristaloides; hay que mantener la administración de fluidos hasta que el paciente no responda a estos.",
+            "d": "Para tratar un shock neurogénico no son adecuados los fármacos que presenten propiedades vasoconstrictoras y inótropas combinadas, como la dopamina o la adrenalina."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 5,
+          "number": 24,
+          "pageImage": "assets/pages/page-043.png",
+          "stem": "En eI caso de un paciente en tratamiento con fondaparinux que sufre una hemorragia intracraneal, ¿cuál de las medidas siguientes no es efectiva para revertir la anticoagulación?",
+          "options": {
+            "a": "Administración de protamina.",
+            "b": "Administración de factor VIIa recombinante (rFVIIa).",
+            "c": "Administración de andexanet alfa.",
+            "d": "Administración de concentrados de complejo protrombínico."
+          },
+          "correct": "a"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Atención farmacéutica a pacientes externos",
+      "questions": [
+        {
+          "theme": 6,
+          "number": 1,
+          "pageImage": "assets/pages/page-044.png",
+          "stem": "CASO CLÍNICO 1 Mujer de 82 años que acude al servicio hospitalario de urgencias por disnea, astenia y pérdida de 10 kg de peso en los últimos tres meses. tratamiento actual: 20 mg de omeprazol cada 24 horas; 100 mg de hierro cada 12 horas; 5 mL de nistatina por la vía oral cada 8 horas; acenocumarol en pauta variable; 20 mg de citalopram cada 24 horas y 0,25 mg de alprazolam cada 12 horas. Valores destacables de la analítica: hemoglobina, 10 g/dL; linfocitos, 400 unidades/mL; filtrado glomerular, 83 mL/min. Se decide hacer una prueba de detección del VIH, que da resultado positivo (CD4, 16 células/mL). ¿Qué factor se ha asociado a un riesgo más alto de diagnóstico tardío de la infección por el VIH?",
+          "options": {
+            "a": "Tener al menos 50 años.",
+            "b": "Ser adicto a drogas por la vía parenteral.",
+            "c": "Ser hombre que tiene sexo con otros hombres.",
+            "d": "Ser mujer."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 6,
+          "number": 2,
+          "pageImage": "assets/pages/page-044.png",
+          "stem": "¿Cuál es eI tratamiento de elección para la candidiasis oral en el caso de un paciente seropositivo para el VIH con un valor de CD4 inferior a 100 células/mL?",
+          "options": {
+            "a": "100.000 UI de nistatina cada 6 horas.",
+            "b": "100 mg de fluconazol al día.",
+            "c": "800 mg de fluconazol al día.",
+            "d": "5 mg/kg/día de amfotericina B liposomal."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 6,
+          "number": 3,
+          "pageImage": "assets/pages/page-044.png",
+          "stem": "Se decide iniciar un tratamiento antirretroviral. ¿Debe recomendarse usar dos análogos de la transcriptasa inversa junto con la doravirina?",
+          "options": {
+            "a": "No, porque solo puede usarse en pacientes virológicamente suprimidos.",
+            "b": "No, porque todavía no se dispone del genotipado y no se pueden descartar resistencias.",
+            "c": "No, porque presenta un nivel de CD4 inferior a 100 células/mL.",
+            "d": "Sí, porque es una pauta preferente en pacientes naive, según las guías GESIDA de 2023."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 6,
+          "number": 4,
+          "pageImage": "assets/pages/page-045.png",
+          "stem": "Finalmente se inicia un tratamiento combinado de emtricitabina, 1 tenofovir alafenamida y bictegravir. ¿Es necesario ajustar el resto del B tratamiento para evitar las posibles interacciones?",
+          "options": {
+            "a": "Sí, es necesario reducir la dosis de alprazolam.",
+            "b": "Sí, debe administrarse dos horas antes que el hierro.",
+            "c": "Sí, debe administrarse dos horas antes que el hierro y hay que reducir las dosis de alprazolam y de acenocumarol.",
+            "d": "Sí, si la paciente tiene antecedentes de úlcera gastroduodenal es necesario aumentar la dosis de omeprazol."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 6,
+          "number": 5,
+          "pageImage": "assets/pages/page-045.png",
+          "stem": "¿Qué efectos adversos se han asociado frecuentemente al uso del tratamiento combinado de emtricitabina, tenofovir alafenamida y bictegravir?",
+          "options": {
+            "a": "Alteraciones del sistema nervioso central (depresión, cefalea).",
+            "b": "Alteraciones gastrointestinales (diarrea, náuseas).",
+            "c": "Litiasis renal.",
+            "d": "Las respuestas a) y b) son correctas."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 6,
+          "number": 6,
+          "pageImage": "assets/pages/page-045.png",
+          "stem": "La paciente es atendida en la consulta externa un año después de haber recibido el alta. Según la última analítica, ha alcanzado una carga viral indetectable y tiene un nivel de CD4 de 120 células/mL. ¿Cuándo se recomienda suspender la profilaxis contra Pneumocystisjirovecii?",
+          "options": {
+            "a": "Puede suspenderse cuando el valor de CD4 esté por encima de 200 unidades/mL.",
+            "b": "Puede suspenderse cuando el valor de CD4 esté por encima de 100 unidades/mL siempre que lleve en tratamiento antirretroviral al menos seis meses y sea indetectable al menos tres meses.",
+            "c": "Puede suspenderse en cualquier situación si el valor de CD4 está por encima de 100 unidades/mL.",
+            "d": "Puede suspenderse cuando lleve en tratamiento antirretroviral al menos seis meses y sea indetectable al menos tres meses, independientemente del valor de CD4. o CASO CLÍNICO 2 1 Paciente de 53 años derivada desde la atención primaria por dolor y rigidez articular desde hace más de tres meses. Es fumadora y padece obesidad e hipertensión. Actualmente está en tratamiento con 20 mg de enalapril al día y 400 mg de ibuprofeno cada 8 horas. Presenta más de diez articulaciones pequeñas inflamadas, factor reumatoide positivo y velocidad de sedimentación glomerular y proteína C reactiva altas. Finalmente se diagnostica artritis reumatoide seropositiva con actividad alta."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 6,
+          "number": 7,
+          "pageImage": "assets/pages/page-046.png",
+          "stem": "¿Cuál es el tratamiento más adecuado para este caso considerando eI grado de actividad de la paciente?",
+          "options": {
+            "a": "400 mg de hidroxicloroquina al día asociada a 60 mg de prednisona.",
+            "b": "15 mg de metotrexato a la semana asociado a 30 mg de prednisona y ácido fólico.",
+            "c": "3 g de sulfasalazina al día en monoterapia.",
+            "d": "Cualquiera de los tres tratamientos citados en las respuestas anteriores."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 6,
+          "number": 8,
+          "pageImage": "assets/pages/page-046.png",
+          "stem": "¿Qué índice de actividad no se utiliza para el seguimiento de un paciente con artritis reumatoide?",
+          "options": {
+            "a": "Selena-SLEDA1.",
+            "b": "CDAI.",
+            "c": "SDAI.",
+            "d": "DAS28-ESR/CRP."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 6,
+          "number": 9,
+          "pageImage": "assets/pages/page-046.png",
+          "stem": "Tras un año de tratamiento, la paciente aún no alcanza la remisión clínica, por 10 que se plantea añadir al tratamiento 40 mg de adalimumab durante 14 días. En la analítica presenta HBsAg negativo, anti-HBc positivo y anti-HBs < 10 mUI/mL. ¿Está recomendado iniciar un tratamiento con tenofovir?",
+          "options": {
+            "a": "No, solo se recomienda en los casos de positividad del HBsAg.",
+            "b": "No, la paciente ya ha pasado la infección por el virus de la hepatitis By no hay riesgo de reactivación.",
+            "c": "Sí, el adalimumab es un fármaco de riesgo moderado-alto de reactivación del virus de la hepatitis B.",
+            "d": "Sí, debería haberse iniciado profilaxis previamente al inicio de cualquier inmunosupresor."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 6,
+          "number": 10,
+          "pageImage": "assets/pages/page-047.png",
+          "stem": "La paciente, actualmente en tratamiento con 40 mg de adalimumab por la vía subcutánea cada 14 días, se someterá a una artroplastia de rodilla. ¿Cuánto tiempo antes de la intervención quirúrgica se recomienda suspender ese tratamiento?",
+          "options": {
+            "a": "No hace falta suspender el tratamiento.",
+            "b": "Basta con no administrarlo el día anterior.",
+            "c": "Debe suspenderse en las tres semanas previas a la intervención quirúrgica.",
+            "d": "Debe suspenderse en los tres meses previos a la intervención quirúrgica."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 6,
+          "number": 11,
+          "pageImage": "assets/pages/page-047.png",
+          "stem": "¿Qué vacuna se recomienda no administrar a los pacientes en tratamiento con anti-TNF?",
+          "options": {
+            "a": "Vacuna contra el virus de la hepatitis B.",
+            "b": "Vacuna contra Streptococcus pneumoniae.",
+            "c": "Vacuna contra el sarampión, la parotiditis y la rubeola.",
+            "d": "Vacuna antigripal."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 6,
+          "number": 12,
+          "pageImage": "assets/pages/page-047.png",
+          "stem": "Si la paciente tiene que volver a cambiar de tratamiento por un fallo terapéutico, ¿es adecuado usar un inhibidor de la quinasa Janus?",
+          "options": {
+            "a": "Sí, porque está recomendado tras un fracaso de los fármacos inhibidores del factor de necrosis tumoral alfa.",
+            "b": "No, la paciente tiene un riesgo cardiovascular alto y hay alternativas terapéuticas.",
+            "c": "Sí, porque la paciente no tiene antecedentes de tromboembolismo venoso.",
+            "d": "No, se recomienda probar un nuevo inhibidor del factor de necrosis tumoral alfa antes de cambiar de diana terapéutica. o CASO CLÍNICO 3 1 Mujer de 30 años que padece asma, obesidad y migraña crónica, en seguimiento a cargo del servicio de neurología. Actualmente sufre una cefalea diaria con intensidad de dolor variable, que oscila entre 5 y 9 en la escala visual analógica del dolor (EVA); como consecuencia de la cefalea ha tenido que dejar el trabajo. Toma a demanda de naproxeno (12 comprimidos al mes) y de rizatriptán (8 comprimidos al mes)."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 6,
+          "number": 13,
+          "pageImage": "assets/pages/page-048.png",
+          "stem": "¿Debe recomendarse iniciar un tratamiento preventivo?",
+          "options": {
+            "a": "Sí, porque la migraña interfiere en sus actividades cotidianas.",
+            "b": "No, primero debe reducir el consumo de analgésicos para descartar la migraña crónica por el abuso de estos.",
+            "c": "Sí, porque padece más de cinco episodios de migraña con un valor mínimo de 5 en la EVA.",
+            "d": "No, primero hay que intentar reducir el IMC, porque la obesidad es un factor de riesgo para la cronificación de la migraña."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 6,
+          "number": 14,
+          "pageImage": "assets/pages/page-048.png",
+          "stem": "¿Cuál de los siguientes tratamientos preventivos es más adecuado para la paciente?",
+          "options": {
+            "a": "Propranolol.",
+            "b": "Toxina botulínica A.",
+            "c": "Topiramato.",
+            "d": "Oxcarbazepina."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 6,
+          "number": 15,
+          "pageImage": "assets/pages/page-048.png",
+          "stem": "¿A partir de cuántos días de migraña crónica al mes el Ministerio de Sanidad financia eI tratamiento con inhibidores de los receptores del péptido relacionado con el gen de la calcitonina (CGRP)?",
+          "options": {
+            "a": "20 días al mes.",
+            "b": "8 días al mes.",
+            "c": "4 días al mes.",
+            "d": "15 días al mes. i:"
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 6,
+          "number": 16,
+          "pageImage": "assets/pages/page-049.png",
+          "stem": "Tras el fracaso de dos fármacos preventivos y de la toxina botulínica, se 1 solicita iniciar un tratamiento con un inhibidor del CGRP. ¿Qué posología es más adecuada?",
+          "options": {
+            "a": "70 mg de erenumab cada 15 días,",
+            "b": "675 mg de fremanezumab cada dos meses.",
+            "c": "120 mg de galcanezumab cada mes.",
+            "d": "140 mg de erenumab cada mes. CASO CLÍNICO 4 Mujer de 16 años con rinitis alérgica leve tratada con antihistamínicos a demanda y lavados nasales. Presenta dermatitis atópica desde hace dos años, que afecta a los pliegues de los codos y de las rodillas y al cuello y la cara, tratada durante este tiempo con emolientes, corticoides e inhibidores de la calcineurina por la vía tópica. Ocasionalmente ha necesitado ciclos cortos de corticoides por la vía oral. Actualmente presenta valores de 30 en EASI (Eccema Area Severity Index), 30 en BSA (Body Surface Area), 4 en PGA (Physician Global Assessment), 7/10 de prurito y 6/10 de sueño."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 6,
+          "number": 17,
+          "pageImage": "assets/pages/page-049.png",
+          "stem": "Se propone iniciar un tratamiento con ciclosporina. ¿Cuál de las opciones siguientes es adecuada como tratamiento a largo plazo?",
+          "options": {
+            "a": "Ni las guías clínicas ni el IPT recomiendan usar ciclosporina en pacientes menores de 18 años con dermatitis atópica.",
+            "b": "2,5 mg/kg/día de ciclosporina divididos en dos tomas.",
+            "c": "2,5 mg/kg/día de ciclosporina divididos en dos tomas, asociada a fototerapia.",
+            "d": "Las guías clínicas no recomiendan usar ciclosporina hasta que el valor en EASI sea superior a 50."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 6,
+          "number": 18,
+          "pageImage": "assets/pages/page-049.png",
+          "stem": "¿Qué no es imprescindible para monitorizar la toxicidad de la ciclosporina?",
+          "options": {
+            "a": "Analítica sanguínea que contenga hemograma y marcadores de las funciones renal y hepática.",
+            "b": "Tensión arterial.",
+            "c": "Frecuencia cardiaca y electrocardiografía.",
+            "d": "Cribado infeccioso que contenga como mínimo virus de la hepatitis By de la hepatitis C y VIH."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 6,
+          "number": 19,
+          "pageImage": "assets/pages/page-050.png",
+          "stem": "Tras un año de tratamiento, la paciente experimenta toxicidad 1 moderada causada por la ciclosporina y se recomienda cambiar de diana terapéutica. ¿Cuál de los fármacos siguientes solo está indicado como tratamiento de la dermatitis atópica en pacientes de al menos 18 años?",
+          "options": {
+            "a": "Tralokinumab.",
+            "b": "Upadacitinib.",
+            "c": "Dupilumab.",
+            "d": "Baricitinib."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 6,
+          "number": 20,
+          "pageImage": "assets/pages/page-050.png",
+          "stem": "¿Cuál de los fármacos siguientes produce xeroftalmia?",
+          "options": {
+            "a": "Tralokinumab.",
+            "b": "Upadacitinib.",
+            "c": "Dupilumab.",
+            "d": "Las respuestas a) y c) son correctas. Preguntas de reserva CASO CLÍNICO 6 Una mujer de 23 años diagnosticada desde hace dos años de angioedema hereditario y que está en tratamiento con icatibant a demanda acude al servicio hospitalario de urgencias porque, después de 8 horas desde la toma de icatibant con una respuesta parcial ha vuelto a presentar la clínica de dolor abdominal y edema en las extremidades superiores."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 6,
+          "number": 21,
+          "pageImage": "assets/pages/page-050.png",
+          "stem": "Señale la afirmación correcta respecto a este caso clínico:",
+          "options": {
+            "a": "No requiere tratamiento porque no está afectada la vía aérea.",
+            "b": "Puede tratarse con 100 mg de hidrocortisona por la vía intravenosa y repitiendo la dosis cada dos horas hasta que tenga resultado.",
+            "c": "Hay que administrar 300 mg de adrenalina por la vía intramuscular si el brote progresa a gravedad.",
+            "d": "Debe administrarse una nueva dosis de 30 mg de icatibant por la vía subcutánea."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 6,
+          "number": 22,
+          "pageImage": "assets/pages/page-051.png",
+          "stem": "¿Cuál es eI mecanismo de acción del icatibant?",
+          "options": {
+            "a": "Es un inhibidor de la CI esterasa recombinante.",
+            "b": "Es un inhibidor de la calicreína plasmática.",
+            "c": "Es un antagonista competitivo selectivo del receptor de la bradicinina de tipo 2.",
+            "d": "Es un inhibidor de la CI esterasa plasmático."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 6,
+          "number": 23,
+          "pageImage": "assets/pages/page-051.png",
+          "stem": "La paciente se someterá a una intervención quirúrgica de cordales. Señale la afirmación correcta:",
+          "options": {
+            "a": "No requiere ningún tratamiento profiláctico.",
+            "b": "Se recomienda administrarle un inhibidor de la CI esterasa en las 6 horas previas a la intervención.",
+            "c": "Se recomienda administrarle una dosis de icatibant 30 minutos antes de la intervención.",
+            "d": "Se recomienda administrarle 500 mg de ácido tranexámico cada 8 horas tres días antes de la intervención y mantenerlo cinco días después."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 6,
+          "number": 24,
+          "pageImage": "assets/pages/page-051.png",
+          "stem": "¿Qué tratamiento se recomienda preferentemente como profilaxis a largo plazo de las crisis de angioedema hereditario?",
+          "options": {
+            "a": "Lanadelumab.",
+            "b": "Icatibant.",
+            "c": "Danazol.",
+            "d": "Ácido tranexámico. i:"
+          },
+          "correct": "a"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Atención farmacéutica a los pacientes oncohematológicos",
+      "questions": [
+        {
+          "theme": 7,
+          "number": 1,
+          "pageImage": "assets/pages/page-052.png",
+          "stem": "CASO CLÍNICO 1 Mujer de 43 años, en la premenopausia, a quien se ha diagnosticado un carcinoma ductal invasivo de mama en estadio IIIB (T4N2M0). EI análisis anatomopatológico muestra que el tumor expresa receptores estrogénicos (RE) 70 % y HER2 por inmunohistoquímica (IHC) 3+. Se decide administrarle un tratamiento neoadyuvante con cuatro ciclos de quimioterapia con esquema AC (adriamicina y ciclofosfamida) seguidos de cuatro ciclos de tratamiento con la combinación de trastuzumab, pertuzumab y paclitaxel. 1 ¿Cuál de los siguientes regímenes antieméticos se considera más adecuado para prevenir náuseas y vómitos durante el tratamiento con AC (adriamicina y ciclofosfamida)?",
+          "options": {
+            "a": "125 mg de aprepitant por la vía oral en el día 1 y 0,25 mg de palonosetrón por ta vía oral en los días 2, 3 y 4.",
+            "b": "8 mg de ondansetrón por la vía intravenosa y 20 mg de dexametasona por la vía intravenosa en el día 1, seguidos de 8 mg de dexametasona por la vía oral en los días 2 y 3.",
+            "c": "8 mg de ondansetrón por la vía intravenosa en el día 1 y 10 mg de metoclopramida si 10 precisa.",
+            "d": "150 mg de fosaprepitant por la vía intravenosa, 0,25 mg de palonosetrón por la vía intravenosa y 12 mg de dexametasona por la vía intravenosa en el día 1, seguidos de 8 mg de dexametasona por la vía oral en los días"
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 7,
+          "number": 2,
+          "pageImage": "assets/pages/page-052.png",
+          "stem": "Antes del cuarto ciclo del tratamiento con trastuzumab, pertuzumab y paclitaxel se evidencia una disminución de la fracción de eyección ventricular izquierda (FEVI) del 60 % inicial al 49 %. ¿Cuál es la actitud oportuna?",
+          "options": {
+            "a": "Mantener el tratamiento, pues la FEVI es > 45 %.",
+            "b": "Disminuir un nivel de dosis.",
+            "c": "Interrumpir el tratamiento y repetir la FEVI a las tres semanas; si entonces es 50 %, mantener el tratamiento.",
+            "d": "Interrumpir definitivamente el tratamiento."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 7,
+          "number": 3,
+          "pageImage": "assets/pages/page-053.png",
+          "stem": "Tras completar el tratamiento neoadyuvante se lleva a cabo una 1 intervención quirúrgica conservadora de la mama, en la que se evidencia enfermedad residual invasiva. La paciente presenta una FEVI del 58 %. ¿Cuál es eI tratamiento adyuvante más apropiado?",
+          "options": {
+            "a": "Trastuzumab emtansina hasta un año junto con un tratamiento hormonal durante un mínimo de cinco años.",
+            "b": "Trastuzumab hasta un año junto con un tratamiento hormonal durante un mínimo de cinco años.",
+            "c": "Pertuzumab y trastuzumab hasta un año junto con un tratamiento hormonal durante un mínimo de cinco años.",
+            "d": "Tratamiento hormonal durante un mínimo de cinco años."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 7,
+          "number": 4,
+          "pageImage": "assets/pages/page-053.png",
+          "stem": "Diez años después del diagnóstico inicial se observa metástasis en la columna vertebral y afectación ganglionar axilar contralateral. Se hace una biopsia que confirma la recaída del carcinoma de mama y se informan los marcadores siguientes: RE, 80 %; RP, 10 %; HER2 negativo por IHC y mutación en P13K. ¿Cuál es eI tratamiento más adecuado como primera línea para la enfermedad avanzada?",
+          "options": {
+            "a": "Pembrolizumab en combinación con quimioterapia.",
+            "b": "Alpelisib y tamoxifeno.",
+            "c": "Trastuzumab deruxtecán.",
+            "d": "Abemaciclib y anastrozol. o CASO CLÍNICO 2 1 Una paciente de 76 años diagnosticada de mieloma múltiple en recaída con afectación ósea múltiple recibirá un tratamiento con el esquema daratumumab, lenalidomida y dexametasona (DRd). En la analítica de hoy destaca un aclaramiento de la creatinina de 35 mL/min."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 7,
+          "number": 5,
+          "pageImage": "assets/pages/page-054.png",
+          "stem": "Señale la afirmación falsa respecto a este caso:",
+          "options": {
+            "a": "La dosis inicial de lenalidomida debe reducirse a causa de la insuficiencia renal de la paciente.",
+            "b": "La paciente ha de recibir premedicación con montelukast, paracetamol, dexclorfeniramina y dexametasona al menos durante las tres primeras dosis de daratumumab.",
+            "c": "Hay que reducir la dosis de dexametasona a 20 mg a la semana a causa de la edad de la paciente.",
+            "d": "La paciente recibirá un dosis de daratumumab semanal durante nueve semanas, seguida de una dosis cada tres semanas durante cinco ciclos y a partir de la semana 24 de tratamiento recibirá una dosis cada cuatro semanas hasta progresión o toxicidad."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 7,
+          "number": 6,
+          "pageImage": "assets/pages/page-054.png",
+          "stem": "Señale la relación correcta en relación con los fármacos dirigidos al tratamiento del mieloma múltiple:",
+          "options": {
+            "a": "Daratumumab anticuerpo anti-CD32.",
+            "b": "Isatuximab anticuerpo anti-CD38.",
+            "c": "Belantamab mafodotina anticuerpo conjugado que se une a la célula plasmática a través del CD38.",
+            "d": "Teclistamab anticuerpo biespecífico dirigido contra los receptores del antígeno de maduración de los linfocitos B (BCMA) y CD38."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 7,
+          "number": 7,
+          "pageImage": "assets/pages/page-054.png",
+          "stem": "¿Cuáles de las toxicidades siguientes se relacionan con el esquema DRd?",
+          "options": {
+            "a": "Tromboembolismo, diarrea o estreñimiento, erupción cutánea y alteración del perfil lipídico.",
+            "b": "Reacciones infusionales, alteración de la onda QT, tromboembolismo e insomnio.",
+            "c": "Neuropatía, tromboembolismo, erupción cutánea y diarrea.",
+            "d": "Aumento del riesgo de infección por citomegalovirus (CMV), tromboembolismo, estreñimiento y erupción cutánea."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 7,
+          "number": 8,
+          "pageImage": "assets/pages/page-055.png",
+          "stem": "EI hematólogo quiere añadir un tratamiento para las lesiones óseas. 1 ¿Cuál es la recomendación más adecuada para esta paciente?",
+          "options": {
+            "a": "Dado que presenta una insuficiencia renal moderada y un riesgo mayor de hipocalcemia en caso de tratamiento con ácido zoledrónico o denosumab, no está recomendado usar dichos fármacos.",
+            "b": "Se podría iniciar un tratamiento con ácido zoledrónico a razón de 3,5 mg cada cuatro semanas y valorar ajustar la dosis según cómo evolucione la función renal.",
+            "c": "En los casos de pacientes con mieloma múltiple y afectación ósea no se recomienda usar terapias antiresortivas si no tienen síntomas ni factores de riesgo de fracturas.",
+            "d": "Esta paciente es candidata a un tratamiento con 120 mg de denosumab por la vía subcutánea cada 28 días. Además, tendrá que tomar suplementos de calcio y de vitamina D. CASO CLÍNICO 3 En el caso de una paciente de 54 años diagnosticada de un adenocarcinoma de pulmón en estadio IV dada la afectación ósea múltiple, el resultado de una biopsia muestra los marcadores siguientes: PD-LI del 30 %, EGFR no mutado y ALK no translocado. La muestra no era suficiente para hacer un análisis por NGS, de modo que para no retrasar más el tratamiento el oncólogo decide iniciar quimioterapia de primera línea para enfermedad metastásica."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 7,
+          "number": 9,
+          "pageImage": "assets/pages/page-055.png",
+          "stem": "Antes del primer ciclo se le hace un análisis de sangre, en eI que destaca un aclaramiento de creatinina de 40 mL/min. ¿Cuál es el esquema de tratamiento más apropiado para esta paciente?",
+          "options": {
+            "a": "200 mg de pembrolizumab en monoterapia.",
+            "b": "1 mg/kg de nivolumab, 3 mg/kg de ipilimumab y quimioterapia basada en platino, seguidos de 1 mg/kg de nivolumab y 3 mg/kg de ipilimumab de mantenimiento.",
+            "c": "1.200 mg de atezolizumab, 15 mg/kg de bevacizumab, carboplatino (AUC 5-6) y 175 mg/m2 de paclitaxel.",
+            "d": "200 mg de pembrolizumab, carboplatino (AUC 5-6) y 500 mg/m2 de pemetrexed."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 7,
+          "number": 10,
+          "pageImage": "assets/pages/page-056.png",
+          "stem": "La paciente recibe el primer ciclo sin incidencias. EI día +10 acude 1 urgentemente a la consulta del hospital de día refiriendo fiebre de hasta un máximo de 38,4 0C desde eI día anterior por la tarde, que ha cedido parcialmente con paracetamol. La clínica va acompañada de diarrea (dos deposiciones líquidas en 24 horas). Se Ie hace un análisis urgente en el que destacan los valores siguientes: neutrófilos totales, 0,4 x 109 células/L; hemoglobina, 10,8 g/dL; plaquetas, 110,00 x 109 células/L, y creatinina, 2 mg/mL (similar a la basal). La paciente tiene la tensión arterial a 110/60 mmHg y una taquicardia leve. ¿Cuál es el abordaje más adecuado?",
+          "options": {
+            "a": "Dado que la paciente no tiene criterios de riesgo de complicaciones (21 puntos en la escala MASCC), puede recibir tratamiento antibiótico por la vía oral con amoxicilina-clavulánico y ciprofloxacino y puede controlarse el caso de forma ambulatoria.",
+            "b": "Dado que la paciente tiene un riesgo alto de complicaciones (25 puntos en la escala MASCC), es necesario que ingrese para recibir antibioterapia e hidratación por la vía parenteral.",
+            "c": "Dado que la paciente no cumple los criterios de fiebre neutropénica, no requiere tratamiento antibiótico y se controlará la fiebre en casa con paracetamol.",
+            "d": "Dado que la paciente tiene un riesgo alto de complicaciones (21 puntos en la escala MASCC), es necesario que ingrese para recibir antibioterapia e hidratación por la vía parenteral y soporte con factores estimulantes de colonias de granulocitos."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 7,
+          "number": 11,
+          "pageImage": "assets/pages/page-056.png",
+          "stem": "Señale la afirmación falsa sobre el control de las toxicidades relacionadas con la inmunoterapia:",
+          "options": {
+            "a": "Tienen una aparición temporal diferente: las más precoces son las cutáneas y las gastrointestinales y las más tardías son las endocrinas.",
+            "b": "La mayoría de las toxicidades relacionadas con la inmunoterapia de grados 2-3 pueden controlarse de forma ambulatoria, y el tratamiento estándar (salvo algunas excepciones) son los corticoides.",
+            "c": "En los casos de hipotiroidismo de grado 3 no es necesario suspender el tratamiento con inmunoterapia. Debe iniciarse un tratamiento sustitutivo con levotiroxina.",
+            "d": "En los casos de hepatotoxicidad refractaria a la metilprednisolona, el tratamiento de elección consiste en 5 mg/kg de infliximab."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 7,
+          "number": 12,
+          "pageImage": "assets/pages/page-057.png",
+          "stem": "Tras tres ciclos de tratamiento, la paciente presenta progresión de la 1 enfermedad. Se le hace una nueva biopsia y se envía la muestra para una secuenciación masiva por medio de Next Generation Sequencing (NGS). Señale la relación correcta entre la alteración diana y el fármaco:",
+          "options": {
+            "a": "Reordenamiento del gen ROSI alectinib.",
+            "b": "Mutación positiva del gen BRAF V600E selpercatinib.",
+            "c": "Mutación KRASG12c positiva sotorasib.",
+            "d": "Fusión del gen NTRK2 lorlatinib. CASO CLÍNICO 4 Hombre de 65 años, con ECOG 1 y antecedentes de hipertensión controlada con amLodipino y de diabetes mellitus de tipo 2 controlada con dieta. Acaba de ser diagnosticado de cáncer de colon izquierdo con metástasis hepáticas. La biopsia informa de un adenocarcinoma BRAF no mutado, KRAS mutado, con expresión conservada de proteínas reparadoras MLHI, PMS2, MSH2, MSH6 (MSS)."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 7,
+          "number": 13,
+          "pageImage": "assets/pages/page-057.png",
+          "stem": "¿Cuál es el tratamiento de primera línea más adecuado para la enfermedad metastásica?",
+          "options": {
+            "a": "Cetuximab-FOLFOX.",
+            "b": "Bevacizumab-FOLFOX.",
+            "c": "Panitumumab-FOLFOXIR1.",
+            "d": "Aflibercept-FOLFIR1."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 7,
+          "number": 14,
+          "pageImage": "assets/pages/page-057.png",
+          "stem": "Señale la afirmación correcta sobre los test farmacogenéticos relacionados con las fluoropirimidas y el irinotecán:",
+          "options": {
+            "a": "Se recomienda hacer un test genético de polimorfismos en el gen DPYD para ajustar la dosis en caso de toxicidad a las fluoropirimidinas.",
+            "b": "EI informe farmacogenético muestra que el paciente no es portador de ninguna de las variantes analizadas para el gen DPYD, de modo que es poco probable que presente toxiciaad causada por el fluorouracilo.",
+            "c": "Es recomendable el estudio farmacogenético de polimorfismos en UGTIAI para ajustar la dosis de irinotecán.",
+            "d": "EI paciente es portador en heterocigosis de la variante c.2846BT (rs67376798) del gen DPDY, por 10 que se espera una actividad aumentada de la enzima y se podría valorar aumentar la dosis de fluorouracilo."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 7,
+          "number": 15,
+          "pageImage": "assets/pages/page-058.png",
+          "stem": "Señale la afirmación correcta sobre los tratamientos del cáncer de 1 colon:",
+          "options": {
+            "a": "EI vemurafenib es un inhibidor de la tirosina-cinasa dirigido a la proteína KRAS, indicado para los casos de mutación KRASGI 2c.",
+            "b": "EI cetuximab y el panitumumab son anticuerpos anti-EGFR.",
+            "c": "EI pembrolizumab es un anticuerpo anti-CTLA4.",
+            "d": "EI aflibercept es un anticuerpo anti-VEGF."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 7,
+          "number": 16,
+          "pageImage": "assets/pages/page-058.png",
+          "stem": "Señale la afirmación falsa respecto a las extravasaciones:",
+          "options": {
+            "a": "En caso de sospecha de extravasación hay que detener inmediatamente la infusión del fármaco, retirar eI equipo de infusión y tratar de aspirar el líquido residual por la vía.",
+            "b": "Hay que aplicar frío local, pues produce vasoconstricción local, lo cual reduce la distribución del fármaco a otras áreas y, por consiguiente, puede disminuir el alcance de la lesión; a su vez, el frío local reduce el dolor y la inflamación.",
+            "c": "Si se requiere usar dimetilsulfóxido (DMSO), debe aplicarse sobre la piel seca en una superficie que sea el doble del área afectada y dejarlo secar al aire y sin aplicar presión ni poner vendajes. Tiene efecto sinérgico con el frío local.",
+            "d": "EI manejo va a depender del fármaco antineoplásico y su concentración, volumen extravasado y localización de la extravasación (vía periférica/central). CASO CLÍNICO 5 Mujer de 62 años diagnosticada de un carcinoma seroso ovárico de grado alto que ha sido sometida a una intervención quirúrgica de citorreducción de un tumor en estadio lb, con resultado óptimo."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 7,
+          "number": 17,
+          "pageImage": "assets/pages/page-058.png",
+          "stem": "Señale la afirmación correcta sobre este caso:",
+          "options": {
+            "a": "Hay que administrarle quimioterapia adyuvante con seis ciclos de carboplatino/paclitaxel.",
+            "b": "La paciente debe someterse a controles clínicos, pero la quimioterapia adyuvante no es necesaria.",
+            "c": "La paciente es candidata para recibir quimioterapia adyuvante; debería determinarse la PD-LI por si se puede añadir inmunoterapia.",
+            "d": "Hay que administrarle quimioterapia adyuvante con seis ciclos de bevacizumab y carboplatino/paclitaxel."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 7,
+          "number": 18,
+          "pageImage": "assets/pages/page-059.png",
+          "stem": "24 meses después del diagnóstico inicial, la paciente presenta una recidiva con enfermedad a distancia. Recibe seis ciclos de quimioterapia basada en platino, con una respuesta parcial como mejor respuesta. En estos momentos la paciente pesa 54 kg. ¿Está indicado algún tratamiento adicional?",
+          "options": {
+            "a": "Si la paciente tuviera una mutación de los genes BRCAI y BRCA2, sería candidata para recibir niraparib en una dosis inicial de 300 mg cada 24 horas.",
+            "b": "Ha de recibir mantenimiento con olaparib hasta 24 meses, independientemente del estado mutacional del gen BRCA.",
+            "c": "En estos momentos no está indicado un mantenimiento con inhibidores de PARP. Se podría plantear la opción en la recaída siguiente.",
+            "d": "La paciente ha de recibir niraparib en una dosis inicial de 200 mg como tratamiento de mantenimiento."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 7,
+          "number": 19,
+          "pageImage": "assets/pages/page-059.png",
+          "stem": "Señale la afirmación falsa en relación con los inhibidores de PARP como tratamiento de mantenimiento tras una primera línea de quimioterapia para enfermedad avanzada:",
+          "options": {
+            "a": "Uno de los principales efectos adversos del niraparib es la plaquetopenia. Se recomienda controlar el hemograma completo semanalmente durante el primer mes de tratamiento. Después del primer mes, se recomiendan controles mensuales.",
+            "b": "EI olaparib en combinación con el bevacizumab está indicado como tratamiento de mantenimiento en los casos de pacientes con cáncer de ovario epitelial de grado alto avanzado tras haber completado una primera línea de quimioterapia basada en platino en combinación con bevacizumab y cuyo cáncer esté asociado a deficiencia en la recombinación homóloga (HRD).",
+            "c": "La dosis recomendada de rucaparib es de 300 mg dos veces al día. Las pacientes deben iniciar el tratamiento de mantenimiento dentro de un plazo máximo de cuatro semanas desde el momento en que hayan completado la dosis final del régimen con platino.",
+            "d": "La dosis recomendada de olaparib en monoterapia o en combinación con bevacizumab es de 300 mg (dos comprimidos de 1 50 mg) dos veces al día. Los comprimidos pueden tomarse con o sin alimentos. i:"
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 7,
+          "number": 20,
+          "pageImage": "assets/pages/page-060.png",
+          "stem": "Señale la afirmación correcta sobre las reacciones de hipersensibilidad 1 al carboplatino:",
+          "options": {
+            "a": "Las reacciones infusionales ocurren más a menudo durante los dos primeros ciclos de tratamiento.",
+            "b": "En caso de reacción de hipersensibilidad independientemente del grado, no se recomienda volver a administrar el mismo fármaco.",
+            "c": "Los protocolos de desensibilización a la quimioterapia producen tolerancia temporal al fármaco, por 10 que deben utilizarse en todos los ciclos.",
+            "d": "EI abordaje del caso de una paciente que ha sufrido una reacción de hipersensibilidad en un ciclo previo consiste en doblar el tiempo de infusión en el ciclo actual. Preguntas de reserva CASO CLÍNICO 6 Un hombre de 65 años con antecedentes de alergia estacional, obesidad y epilepsia controlada con levetiracetam ha sido diagnosticado recientemente de cáncer de próstata metastásico Gleason 8 (tres lesiones en la columna lumbar sin evidencia de metástasis viscerales ni ganglionares)."
+          },
+          "correct": "c"
+        },
+        {
+          "theme": 7,
+          "number": 21,
+          "pageImage": "assets/pages/page-060.png",
+          "stem": "Además del tratamiento antiandrogénico, ¿cuál de los tratamientos siguientes es el más apropiado para eI paciente en este momento?",
+          "options": {
+            "a": "Abiraterona y prednisona.",
+            "b": "Darolutamida.",
+            "c": "Apalutamida.",
+            "d": "Enzalutamida."
+          },
+          "correct": "a"
+        },
+        {
+          "theme": 7,
+          "number": 22,
+          "pageImage": "assets/pages/page-061.png",
+          "stem": "EI paciente se queja de dolor (EVA 7) a pesar del tratamiento con 1 paracetamol y tramadol, por 10 que en la consulta de medicina de B familia se Ie ha prescrito un tratamiento de comprimidos de 10 mg de morfina por la vía oral, de liberación prolongada, cada 12 horas. Señale la afirmación correcta sobre el tratamiento del dolor de este caso:",
+          "options": {
+            "a": "Para disminuir los efectos secundarios relacionados con la morfina, se puede cambiar por parches de 25 gg/h de fentanilo (uno cada 72 horas).",
+            "b": "No es necesario añadir morfina de liberación rápida como tratamiento de rescate, porque el paciente ya tiene prescrita una pauta de paracetamol y tramadol.",
+            "c": "De momento no es necesario pautar laxantes, ya que el estreñimiento es un efecto adverso que aparece de forma tardía.",
+            "d": "Hay que mantener la pauta de paracetamol e iniciar una de morfina de liberación rápida como tratamiento de rescate. CASO CLÍNICO 7 Hombre de 68 años con historia de hipertensión e hipercolesterolemia, a quien recientemente se Ie ha diagnosticado leucemia linfática crónica (linfocitos: 87 x 109 células/L)."
+          },
+          "correct": "d"
+        },
+        {
+          "theme": 7,
+          "number": 23,
+          "pageImage": "assets/pages/page-061.png",
+          "stem": "En la consulta de hematología se decide iniciar un tratamiento de primera línea con venetoclax en combinación con obinutuzumab. Señale la afirmación correcta:",
+          "options": {
+            "a": "La dosis de venetoclax debe aumentarse de forma gradual para evitar el síndrome de lisis tumoral: 100 mg el día 1, 200 mg el día 2 y 400 mg diarios a partir del día 3.",
+            "b": "La duración del tratamiento con venetoclax ha de ser de 12 meses.",
+            "c": "EI tratamiento con venetoclax debe durar hasta la progresión de la enfermedad o toxicidad inaceptable.",
+            "d": "La dosis de obinutuzumab debe ser de 1.000 mg cada 28 días durante seis meses."
+          },
+          "correct": "b"
+        },
+        {
+          "theme": 7,
+          "number": 24,
+          "pageImage": "assets/pages/page-062.png",
+          "stem": "Señale la afirmación falsa en relación con la posología de los fármacos 1 orales disponibles actualmente para tratar la leucemia linfática crónica:",
+          "options": {
+            "a": "La dosis recomendada de ibrutinib de 560 mg una vez al día.",
+            "b": "Se recomienda una dosis de acalabrutinib de 100 mg cada 12 horas.",
+            "c": "La dosis recomendada de ibrutinib es de 420 mg una vez al día.",
+            "d": "La dosis diaria total recomendada de zanubrutinib es de 320 mg, que se puede tomar una vez al día (cuatro cápsulas de 80 mg) o se puede dividir en dos dosis de 160 mg dos veces al día (dos cápsulas de 80 mg)."
+          },
+          "correct": "a"
+        }
+      ]
+    }
+  ]
+};
+
+    </script>
+    <script>
+const data = window.EXAM_DATA;
+const STORAGE_KEY = "exam-practice-state-v2";
+
+const allQuestions = data.themes.flatMap((theme) =>
+  theme.questions.map((question) => ({
+    ...question,
+    themeTitle: theme.title,
+  }))
+);
+
+const state = {
+  mode: "theme",
+  themeIndex: 0,
+  questionIndex: 0,
+  filter: "all",
+  showSource: false,
+  sessions: loadState(),
+};
+
+const els = {
+  modeSelect: document.querySelector("#modeSelect"),
+  themeSelect: document.querySelector("#themeSelect"),
+  questionNav: document.querySelector("#questionNav"),
+  themeTitle: document.querySelector("#themeTitle"),
+  questionTitle: document.querySelector("#questionTitle"),
+  questionStem: document.querySelector("#questionStem"),
+  options: document.querySelector("#options"),
+  feedback: document.querySelector("#feedback"),
+  scoreText: document.querySelector("#scoreText"),
+  scoreMeta: document.querySelector("#scoreMeta"),
+  prevBtn: document.querySelector("#prevBtn"),
+  nextBtn: document.querySelector("#nextBtn"),
+  shuffleBtn: document.querySelector("#shuffleBtn"),
+  resetBtn: document.querySelector("#resetBtn"),
+  sourceToggle: document.querySelector("#sourceToggle"),
+  closeSourceBtn: document.querySelector("#closeSourceBtn"),
+  sourcePanel: document.querySelector("#sourcePanel"),
+  sourceImage: document.querySelector("#sourceImage"),
+  filterButtons: [...document.querySelectorAll(".segmented button")],
+};
+
+function loadState() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.sessions));
+}
+
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function baseQuestionKey(question) {
+  return `t${question.theme}-q${question.number}`;
+}
+
+function modeKey() {
+  if (state.mode === "theme") {
+    return `theme-${currentTheme().number}-${state.filter}`;
+  }
+  return state.mode;
+}
+
+function currentSession() {
+  const key = modeKey();
+  if (!state.sessions[key]) {
+    state.sessions[key] = { order: buildOrder(), answers: {} };
+    saveState();
+  }
+  return state.sessions[key];
+}
+
+function buildOrder() {
+  if (state.mode === "theme") {
+    return visibleThemeQuestions().map(baseQuestionKey);
+  }
+  if (state.mode === "exam100") {
+    return shuffle(allQuestions).slice(0, Math.min(100, allQuestions.length)).map(baseQuestionKey);
+  }
+  return shuffle(allQuestions).map(baseQuestionKey);
+}
+
+function questionByKey(key) {
+  return allQuestions.find((question) => baseQuestionKey(question) === key);
+}
+
+function currentTheme() {
+  return data.themes[state.themeIndex];
+}
+
+function visibleThemeQuestions() {
+  const questions = currentTheme().questions.map((question) => ({
+    ...question,
+    themeTitle: currentTheme().title,
+  }));
+  if (state.filter === "main") return questions.filter((q) => q.number <= 20);
+  if (state.filter === "reserve") return questions.filter((q) => q.number > 20);
+  return questions;
+}
+
+function visibleQuestions() {
+  if (state.mode === "theme") {
+    return visibleThemeQuestions();
+  }
+  return currentSession().order.map(questionByKey).filter(Boolean);
+}
+
+function currentQuestion() {
+  const questions = visibleQuestions();
+  state.questionIndex = Math.max(0, Math.min(state.questionIndex, questions.length - 1));
+  return questions[state.questionIndex];
+}
+
+function currentAnswer(question) {
+  return currentSession().answers[baseQuestionKey(question)];
+}
+
+function renderThemeSelect() {
+  els.themeSelect.innerHTML = data.themes
+    .map((theme, index) => `<option value="${index}">Tema ${theme.number}: ${escapeHtml(theme.title)}</option>`)
+    .join("");
+  els.themeSelect.value = String(state.themeIndex);
+}
+
+function renderControls() {
+  els.modeSelect.value = state.mode;
+  const topicControlsVisible = state.mode === "theme";
+  els.themeSelect.closest(".field").hidden = !topicControlsVisible;
+  els.filterButtons[0].closest(".segmented").hidden = !topicControlsVisible;
+  els.shuffleBtn.textContent = state.mode === "theme" ? "Aleatoria" : "Nuevo examen";
+}
+
+function renderNav() {
+  const question = currentQuestion();
+  els.questionNav.innerHTML = visibleQuestions()
+    .map((item, index) => {
+      const saved = currentSession().answers[baseQuestionKey(item)];
+      const status = saved ? (saved.correct ? "correct" : "wrong") : "";
+      const current = item === question ? "current" : "";
+      const reserve = item.number > 20 ? "reserve" : "";
+      const label = state.mode === "theme" ? item.number : index + 1;
+      return `<button class="${status} ${current} ${reserve}" data-index="${index}" type="button">${label}</button>`;
+    })
+    .join("");
+}
+
+function renderQuestion() {
+  const question = currentQuestion();
+  if (!question) return;
+
+  const saved = currentAnswer(question);
+  els.themeTitle.textContent = `Tema ${question.theme} - ${question.themeTitle}`;
+  els.questionTitle.textContent =
+    state.mode === "theme"
+      ? `Pregunta ${question.number}${question.number > 20 ? " - reserva" : ""}`
+      : `Pregunta ${state.questionIndex + 1} de ${visibleQuestions().length} - Tema ${question.theme}, pregunta ${question.number}`;
+  els.questionStem.textContent = question.stem;
+  els.sourceImage.src = "";
+
+  els.options.innerHTML = ["a", "b", "c", "d"]
+    .map((letter) => {
+      const selected = saved?.selected === letter;
+      const isCorrect = saved && question.correct === letter;
+      const isWrong = selected && question.correct !== letter;
+      const statusClass = isCorrect ? "correct-answer" : isWrong ? "wrong-answer" : "";
+      return `
+        <button class="option ${statusClass}" data-letter="${letter}" type="button">
+          <span class="letter">${letter}</span>
+          <span>${escapeHtml(question.options[letter] || "")}</span>
+        </button>
+      `;
+    })
+    .join("");
+
+  if (saved) {
+    const correctText = question.options[question.correct] || "";
+    els.feedback.hidden = false;
+    els.feedback.className = `feedback ${saved.correct ? "good" : "bad"}`;
+    els.feedback.textContent = saved.correct
+      ? `Correcta: ${question.correct.toUpperCase()}) ${correctText}`
+      : `Tu respuesta: ${saved.selected.toUpperCase()}). Correcta: ${question.correct.toUpperCase()}) ${correctText}`;
+  } else {
+    els.feedback.hidden = true;
+    els.feedback.textContent = "";
+  }
+
+  els.prevBtn.disabled = state.questionIndex === 0;
+  els.nextBtn.disabled = state.questionIndex >= visibleQuestions().length - 1;
+  els.sourcePanel.classList.toggle("closed", !state.showSource || !question.pageImage);
+  els.sourceToggle.textContent = state.showSource ? "Ocultar pagina" : "Ver pagina";
+
+  renderControls();
+  renderNav();
+  renderScore();
+}
+
+function renderScore() {
+  const questions = visibleQuestions();
+  const answers = currentSession().answers;
+  const answered = questions.map((q) => answers[baseQuestionKey(q)]).filter(Boolean);
+  const correct = answered.filter((item) => item.correct).length;
+  els.scoreText.textContent = `${correct} / ${answered.length}`;
+  els.scoreMeta.textContent = `${questions.length - answered.length} pendientes`;
+}
+
+function answer(letter) {
+  const question = currentQuestion();
+  const correct = letter === question.correct;
+  currentSession().answers[baseQuestionKey(question)] = { selected: letter, correct };
+  saveState();
+  renderQuestion();
+}
+
+function move(delta) {
+  const next = state.questionIndex + delta;
+  if (next >= 0 && next < visibleQuestions().length) {
+    state.questionIndex = next;
+    renderQuestion();
+  }
+}
+
+function newSession() {
+  if (state.mode === "theme") {
+    state.questionIndex = Math.floor(Math.random() * visibleQuestions().length);
+    renderQuestion();
+    return;
+  }
+  state.sessions[modeKey()] = { order: buildOrder(), answers: {} };
+  state.questionIndex = 0;
+  saveState();
+  renderQuestion();
+}
+
+function resetCurrentSession() {
+  const message = state.mode === "theme" ? "Reiniciar este bloque?" : "Reiniciar este examen?";
+  if (!confirm(message)) return;
+  state.sessions[modeKey()] = { order: buildOrder(), answers: {} };
+  state.questionIndex = 0;
+  saveState();
+  renderQuestion();
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+els.modeSelect.addEventListener("change", (event) => {
+  state.mode = event.target.value;
+  state.questionIndex = 0;
+  renderQuestion();
+});
+
+els.themeSelect.addEventListener("change", (event) => {
+  state.themeIndex = Number(event.target.value);
+  state.questionIndex = 0;
+  renderQuestion();
+});
+
+els.questionNav.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-index]");
+  if (!button) return;
+  state.questionIndex = Number(button.dataset.index);
+  renderQuestion();
+});
+
+els.options.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-letter]");
+  if (!button) return;
+  answer(button.dataset.letter);
+});
+
+els.filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    state.filter = button.dataset.filter;
+    state.questionIndex = 0;
+    els.filterButtons.forEach((item) => item.classList.toggle("active", item === button));
+    renderQuestion();
+  });
+});
+
+els.prevBtn.addEventListener("click", () => move(-1));
+els.nextBtn.addEventListener("click", () => move(1));
+els.shuffleBtn.addEventListener("click", newSession);
+els.resetBtn.addEventListener("click", resetCurrentSession);
+
+els.sourceToggle.addEventListener("click", () => {
+  state.showSource = !state.showSource;
+  renderQuestion();
+});
+
+els.closeSourceBtn.addEventListener("click", () => {
+  state.showSource = false;
+  renderQuestion();
+});
+
+document.addEventListener("keydown", (event) => {
+  const letter = event.key.toLowerCase();
+  if (["a", "b", "c", "d"].includes(letter)) answer(letter);
+  if (event.key === "ArrowLeft") move(-1);
+  if (event.key === "ArrowRight") move(1);
+});
+
+renderThemeSelect();
+renderQuestion();
+
+    </script>
+  </body>
+</html>
